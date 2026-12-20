@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AIML ZG509 — Architecting AI Systems | Complete Study Guide</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --text: #162033;
+    --text-muted: #526079;
+    --border: #dde4f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #e8f0fe;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --success: #0f766e;
+    --success-soft: #ccfbf1;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --header-h: 64px;
+    --sidebar-w: 268px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #18233c;
+    --text: #e6edf8;
+    --text-muted: #98a7c2;
+    --border: #253454;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --accent: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --success: #2dd4bf;
+    --success-soft: rgba(20, 184, 166, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15.5px;
+    padding-bottom: 76px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--primary-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search-wrap {
+    flex: 1;
+    max-width: 420px;
+    margin-left: auto;
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0 38px 0 36px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    display: none;
+    padding: 4px 6px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover, .menu-btn:hover { border-color: var(--primary); }
+
+  /* Mobile horizontal pill nav */
+  .mobile-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mobile-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    min-height: 38px;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 12px 90px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform .22s ease;
+    z-index: 95;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: rgba(2, 6, 23, 0.5);
+    z-index: 90;
+  }
+  .sidebar-backdrop.show { display: block; }
+
+  .nav-group-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 10px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 3px;
+    transition: background .15s, color .15s;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .nav-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .nav-item.active .nav-badge {
+    background: var(--primary);
+    color: #fff;
+  }
+  .toc-sub {
+    padding-left: 14px;
+    margin-bottom: 8px;
+  }
+  .toc-link {
+    display: block;
+    padding: 5px 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid var(--border);
+    transition: color .15s, border-color .15s;
+  }
+  .toc-link:hover {
+    color: var(--primary);
+    border-left-color: var(--primary);
+  }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 16px 40px;
+  }
+
+  @media (min-width: 1024px) {
+    body { padding-bottom: 24px; }
+    .menu-btn, .mobile-pills, .bottom-bar, .sidebar-backdrop { display: none !important; }
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      transform: none !important;
+      flex-shrink: 0;
+    }
+    .main { padding: 28px 34px 56px; }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #0284c7 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 3.2vw, 30px);
+    line-height: 1.22;
+  }
+  .hero p {
+    margin: 0;
+    opacity: .92;
+    font-size: 14.5px;
+    max-width: 780px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .stat-lbl { font-size: 12px; opacity: .88; }
+
+  /* Sections & Cards */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 2.4vw, 22px);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h3 {
+    margin: 18px 0 8px;
+    font-size: 16.5px;
+    color: var(--text);
+  }
+  .card h4 {
+    margin: 14px 0 6px;
+    font-size: 15px;
+    color: var(--primary-dark);
+  }
+  .card p { margin: 0 0 10px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+
+  /* Grid helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .mini-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .mini-card strong.title {
+    display: block;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+    font-size: 14.5px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    margin: 12px 0;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    font-size: 14.5px;
+  }
+  .callout.warn {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .callout.tip {
+    border-left-color: var(--success);
+    background: var(--success-soft);
+  }
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .callout-title {
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  /* Responsive Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin: 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Formulas */
+  .formula-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--purple);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: var(--font-mono);
+    font-size: 13.8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .tag.num { background: var(--purple-soft); color: var(--purple); }
+  .tag.m1 { background: #dbeafe; color: #1e40af; }
+  .tag.m2 { background: #fef3c7; color: #92400e; }
+  .tag.m3 { background: #ccfbf1; color: #115e59; }
+  .tag.prac { background: #fce7f3; color: #9d174d; }
+  [data-theme="dark"] .tag.m1 { background: rgba(59,130,246,.22); color: #93c5fd; }
+  [data-theme="dark"] .tag.m2 { background: rgba(245,158,11,.22); color: #fcd34d; }
+  [data-theme="dark"] .tag.m3 { background: rgba(20,184,166,.22); color: #5eead4; }
+  [data-theme="dark"] .tag.prac { background: rgba(236,72,153,.22); color: #f9a8d4; }
+
+  /* Visual Diagrams */
+  .stack-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .stack-layer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    flex-wrap: wrap;
+  }
+  .stack-num {
+    font-weight: 800;
+    color: var(--primary-dark);
+    min-width: 145px;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 600px) { .matrix-grid { grid-template-columns: 1fr; } }
+  .matrix-cell {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .spectrum-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .spec-step {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border-top: 4px solid var(--primary);
+    font-size: 13.5px;
+  }
+
+  /* Question Accordions */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .btn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 40px;
+    transition: all .15s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.active-filter { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .qa-card.mastered { border-color: var(--success); }
+  .qa-head {
+    padding: 15px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    user-select: none;
+  }
+  .qa-head:hover { background: var(--surface-2); }
+  .qa-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .qa-q {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin: 0;
+  }
+  .qa-body {
+    padding: 0 16px 16px;
+    border-top: 1px dashed var(--border);
+    display: block;
+  }
+  .qa-card.collapsed .qa-body { display: none; }
+  .qa-toggle {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+  }
+  .master-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .master-check input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+
+  /* Quiz */
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 13px;
+    margin: 7px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14.5px;
+    cursor: pointer;
+    min-height: 44px;
+    transition: all .15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  .quiz-exp {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    font-size: 13.8px;
+    display: none;
+  }
+  .quiz-exp.show { display: block; }
+
+  /* Search results banner */
+  .search-banner {
+    display: none;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .search-banner.show { display: flex; }
+
+  /* Bottom Mobile Nav */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 98;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 6px 10px;
+    min-width: 58px;
+  }
+  .bottom-btn span.ico { font-size: 18px; line-height: 1.1; }
+  .bottom-btn.active { color: var(--primary); }
+
+  /* Progress bar */
+  .progress-track {
+    height: 10px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%;
+    transition: width .25s ease;
+  }
+
+  /* Print */
+  @media print {
+    .topbar, .sidebar, .mobile-pills, .bottom-bar, .toolbar, .search-banner { display: none !important; }
+    .section { display: block !important; page-break-before: auto; }
+    .qa-card.collapsed .qa-body { display: block !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .card, .qa-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="brand">
+    <div class="brand-title">AIML ZG509 · Architecting AI Systems</div>
+    <div class="brand-sub">BITS Pilani WILP · Modules 1–3 Master Study Guide</div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="searchInput" class="search-input" placeholder="Search concepts, formulas, Q2.12, RAG, PSI..." aria-label="Search study guide" />
+    <button class="clear-search" id="clearSearch" aria-label="Clear search">✕</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light mode" aria-label="Toggle theme">🌙</button>
+</header>
+
+<nav class="mobile-pills" id="mobilePills" aria-label="Module Navigation">
+  <button class="pill active" data-tab="overview">Overview</button>
+  <button class="pill" data-tab="m1">Module 1</button>
+  <button class="pill" data-tab="m2">Module 2</button>
+  <button class="pill" data-tab="m3">Module 3</button>
+  <button class="pill" data-tab="questions">Solved Qs (36)</button>
+  <button class="pill" data-tab="quiz">MCQ Quiz (15)</button>
+  <button class="pill" data-tab="formulas">Formulas</button>
+</nav>
+
+<div class="sidebar-backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+    <div class="nav-group-title">Study Sections</div>
+    <button class="nav-item active" data-tab="overview"><span>🧭 Overview & Strategy</span></button>
+    <button class="nav-item" data-tab="m1"><span>🏛️ M1: Foundations</span><span class="nav-badge">6 Qs</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m1-why" data-jump="m1">Need for AI Architecture</a>
+      <a class="toc-link" href="#m1-stack" data-jump="m1">6-Layer AI Tech Stack</a>
+      <a class="toc-link" href="#m1-vs" data-jump="m1">AI vs Traditional Software</a>
+      <a class="toc-link" href="#m1-complexity" data-jump="m1">5 Complexities & NFRs</a>
+      <a class="toc-link" href="#m1-architect" data-jump="m1">5W+H & 4-Step Cycle</a>
+      <a class="toc-link" href="#m1-ref" data-jump="m1">Microservices & Cloud</a>
+    </div>
+
+    <button class="nav-item" data-tab="m2"><span>🔄 M2: ADLC & Components</span><span class="nav-badge">18 Qs</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m2-views" data-jump="m2">3 ADLC Views & 5 Stages</a>
+      <a class="toc-link" href="#m2-framing" data-jump="m2">CONOPS, Matrix & Spectrum</a>
+      <a class="toc-link" href="#m2-stages" data-jump="m2">Data, Model, Deploy, Monitor</a>
+      <a class="toc-link" href="#m2-ops" data-jump="m2">SDLC, Agile, MLOps & LLMOps</a>
+      <a class="toc-link" href="#m2-components" data-jump="m2">DBs, Feature Store, Serving</a>
+      <a class="toc-link" href="#m2-cases" data-jump="m2">Case Studies (Loan & Bank)</a>
+    </div>
+
+    <button class="nav-item" data-tab="m3"><span>⚙️ M3: Styles, Data & Serving</span><span class="nav-badge">12 Qs</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m3-styles" data-jump="m3">Style vs Pattern vs Tactic</a>
+      <a class="toc-link" href="#m3-modes" data-jump="m3">Batch / Online / Streaming</a>
+      <a class="toc-link" href="#m3-data" data-jump="m3">Pipelines, Brokers & Quality</a>
+      <a class="toc-link" href="#m3-pitfalls" data-jump="m3">Leakage, Skew & DPDP 2023</a>
+      <a class="toc-link" href="#m3-serving" data-jump="m3">REST/gRPC, SageMaker & Edge</a>
+      <a class="toc-link" href="#m3-rollout" data-jump="m3">Shadow, Canary, A/B & B/G</a>
+    </div>
+
+    <div class="nav-group-title">Exam Prep Tools</div>
+    <button class="nav-item" data-tab="questions"><span>✅ All Solved Questions</span><span class="nav-badge">36</span></button>
+    <button class="nav-item" data-tab="quiz"><span>🧠 Practice MCQ Quiz</span><span class="nav-badge">15</span></button>
+    <button class="nav-item" data-tab="formulas"><span>📐 Master Formula Sheet</span></button>
+
+    <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;">
+        <span>Questions Mastered</span>
+        <span id="sidebarProgressTxt">0 / 36</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="sidebarProgressBar"></div></div>
+      <button class="btn" style="width:100%;margin-top:6px;font-size:12.5px;min-height:34px;padding:6px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+
+    <div class="search-banner" id="searchBanner">
+      <span id="searchCount">Showing matches</span>
+      <button class="btn" style="min-height:32px;padding:4px 10px;" id="resetSearchBtn">Show All Sections</button>
+    </div>
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="section active" id="sec-overview">
+      <div class="hero">
+        <span class="hero-tag">BITS Pilani WILP · Mid-Semester Exam Master Guide</span>
+        <h1>AIML ZG509: Architecting AI Systems</h1>
+        <p>Complete, beginner-friendly revision notes synthesized from Modules 1, 2, and 3 lecture decks, both banking business case studies, all 32 sample questions, 4 extra practice numericals, and a 15-question interactive MCQ test.</p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">3 Modules</div><div class="stat-lbl">M1, M2 & M3 Complete</div></div>
+          <div class="stat-card"><div class="stat-num">36 Q&As</div><div class="stat-lbl">32 Sample + 4 M2 Practice</div></div>
+          <div class="stat-card"><div class="stat-num">15 MCQs</div><div class="stat-lbl">Interactive Self-Grading</div></div>
+          <div class="stat-card"><div class="stat-num" id="heroProgress">0%</div><div class="stat-lbl">Mastery Progress</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 Exam Blueprint & High-Scoring Strategy</h2>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong class="title">Exam Format (EC-2)</strong>
+            Mid-Semester Test is <strong>Closed Book, 2 Hours, 30% weight</strong>. Expect scenario-based architecture reasoning + short step-by-step numericals.
+          </div>
+          <div class="mini-card">
+            <strong class="title">Always State the Trade-off</strong>
+            Architecture has no single "right" answer without constraints. Name <em>both sides</em> (e.g., latency vs. throughput, blast radius vs. validation speed, accuracy vs. interpretability).
+          </div>
+          <div class="mini-card">
+            <strong class="title">Anchor to the Scenario</strong>
+            Tie every justification to the prompt's exact details (e.g., weak rural connectivity, ₹5 lakh claim risk, 10-minute SIM-swap window, 200 ms latency budget).
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">How to Ace Every Numerical</span>
+          Write the <strong>formula first</strong> → substitute values clearly with units (ms, GB, TB, req/s, ₹) → always check rounding rules (round <strong>UP</strong> for GPUs/servers/workers) → write the explicit <strong>final decision sentence</strong> (e.g., "Alert raised because 0.2285 &gt; 0.20").
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗺️ Course Syllabus Map (Modules 1–3)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Core Themes</th><th>Key Frameworks & Calculations</th><th>Jump</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 1</strong><br/>Foundations</td>
+                <td>Need for AI architecture, guard rails, 6-layer tech stack, AI vs traditional software, 5 complexities, architect's role, microservices & cloud-native AI.</td>
+                <td>6-Layer Stack, 6 NFRs, 5W+H Framework, 4-Step Cycle (Analysis → Synthesis → Evaluation → Review), Microservices vs Monolith sizing.</td>
+                <td><button class="btn" onclick="switchTab('m1')">Study M1</button></td>
+              </tr>
+              <tr>
+                <td><strong>Module 2</strong><br/>ADLC & Components</td>
+                <td>3 lifecycle views, 5 ADLC stages, Agile vs Waterfall, MLOps & LLMOps, Data Lakes/Warehouses, 6 DB types, Feature Store, Training/Serving/Observability, Loan & Banking Assistant cases.</td>
+                <td>CONOPS, AI Business Value Matrix, 5-Level AI-Human Spectrum, 4 Model Phases, Blue & Gold, Build vs Buy, GPU-hours, PSI Drift, LoRA Memory, Availability Chains, Server Sizing.</td>
+                <td><button class="btn" onclick="switchTab('m2')">Study M2</button></td>
+              </tr>
+              <tr>
+                <td><strong>Module 3</strong><br/>Styles, Data & Serving</td>
+                <td>Style vs Pattern vs Tactic, Batch/Online/Streaming/Hybrid, Dataflow & Brokers, ETL/ELT, OLTP/OLAP, Cleaning vs Deequ Validation, Leakage, Skew, DPDP Act 2023, REST/gRPC, SageMaker, Edge/Quantisation, Safe Rollouts.</td>
+                <td>Broker ($P+C$ vs $P\times C$), Mean/Median, IQR vs z-score, Cohen's Kappa, SMOTE, Int8 Quantisation, Latency Budget, Canary Timing, A/B Test z-score.</td>
+                <td><button class="btn" onclick="switchTab('m3')">Study M3</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section class="section" id="sec-m1">
+      <div class="card" id="m1-why">
+        <h2>🏛️ Module 1: Foundations of AI System Architecture</h2>
+        <p><strong>What is an AI System?</strong> A computational model (or collection of models) performing tasks that typically require human intelligence—learning from experience, adapting, and making predictions or decisions. Today's systems are <strong>Narrow (Weak) AI</strong> (excelling at specific tasks), whereas General (Strong) AI remains theoretical.</p>
+        <p><strong>Why Architecture Matters:</strong> Architecture defines a system's structure, components, and interactions. As Avila &amp; Ahmad note: <em>"The architect, equipped with vision, purpose, processes, tools, and direction, ensures that the right system is built."</em> Many systems fail not because a component was built wrongly, but because the <strong>wrong system was built</strong>.</p>
+        <h3>Architectural "Guard Rails" That Build Trust</h3>
+        <ul>
+          <li><strong>Canaries:</strong> Checking model correctness continuously against a gold standard.</li>
+          <li><strong>Time &amp; Data-Flow Metrics:</strong> Monitoring inference speed, throughput, and pipeline health.</li>
+          <li><strong>Filters &amp; Data-Quality Checks:</strong> Validating incoming data before inference.</li>
+          <li><strong>Human-System Interfaces:</strong> Alerting, troubleshooting tools, and preset error/escalation protocols.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m1-stack">
+        <h2>🧱 The 6-Layer AI Technology Stack &amp; 6 Core Requirements</h2>
+        <p>Requests and data flow across six implementation layers (memorize bottom-to-top!):</p>
+        <div class="stack-viz">
+          <div class="stack-layer"><span class="stack-num">6. Monitoring Layer</span><span>Tracks performance, data drift, model health, error rates, and alerts (Prometheus, Grafana, Evidently).</span></div>
+          <div class="stack-layer"><span class="stack-num">5. Application Layer</span><span>Integrates AI into user-facing apps, web portals, mobile interfaces, and business workflows.</span></div>
+          <div class="stack-layer"><span class="stack-num">4. Inference Layer</span><span>Executes trained models against new production inputs (REST/gRPC endpoints, TGI, ONNX Runtime).</span></div>
+          <div class="stack-layer"><span class="stack-num">3. Model Layer</span><span>Trained ML / deep learning models, neural architectures, LLMs, and weights.</span></div>
+          <div class="stack-layer"><span class="stack-num">2. Data Layer</span><span>Data ingestion, storage, preprocessing, labelling, and feature engineering pipelines.</span></div>
+          <div class="stack-layer"><span class="stack-num">1. Hardware Layer</span><span>Compute (CPUs, GPUs, TPUs, FPGAs, edge chips), storage, and low-latency networking.</span></div>
+        </div>
+
+        <h3>Six Requirements of a Well-Architected AI System</h3>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">1. Optimal Performance</strong>Responsive, accurate results with minimal latency; hardware-aware implementation (CUDA, ANN search).</div>
+          <div class="mini-card"><strong class="title">2. Scalability</strong>Horizontal (Kubernetes, Spark) and vertical scaling (faster GPU/RAM) without degradation.</div>
+          <div class="mini-card"><strong class="title">3. Efficiency</strong>Reduce compute, energy, and cost via quantisation, pruning, distillation, and optimised inference.</div>
+          <div class="mini-card"><strong class="title">4. Reliability</strong>High availability, error handling, graceful degradation, circuit breakers, redundancy (RAID, multi-AZ), human intervention.</div>
+          <div class="mini-card"><strong class="title">5. Security</strong>Encryption (AES at rest, TLS in transit), OAuth 2.0/RBAC, defense against adversarial attacks &amp; data poisoning.</div>
+          <div class="mini-card"><strong class="title">6. Explainability</strong>Transparent decisions for regulatory compliance, user trust, and debugging.</div>
+        </div>
+      </div>
+
+      <div class="card" id="m1-vs">
+        <h2>⚖️ AI-Enabled Software vs. Traditional Software</h2>
+        <div class="callout warn">
+          <span class="callout-title">Key Statistic</span>
+          Gartner estimated that <strong>85% of AI projects</strong> delivered erroneous outcomes due to bias in data, algorithms, or teams—underscoring why disciplined architecting is mandatory.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Traditional Software</th><th>AI-Enabled Software</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Decision Logic</strong></td><td>Deterministic rules, fixed logic, consistent outputs.</td><td>Heuristic, non-deterministic, <strong>probabilistic</strong>; evolves via feedback loops.</td></tr>
+              <tr><td><strong>What Defines Behaviour</strong></td><td>Source code (code and data are separated).</td><td><strong>Code + Data + Derived Artifacts</strong> (weights, features); data must be tested &amp; versioned too.</td></tr>
+              <tr><td><strong>Failure Mode</strong></td><td>Loud failures (crashes, exceptions, wrong code paths).</td><td>Often <strong>fails silently</strong> (API returns 200 OK while predictions degrade due to drift).</td></tr>
+              <tr><td><strong>Verification</strong></td><td>Unit and integration tests on deterministic outputs.</td><td>Statistical metrics, adversarial, edge-case, and out-of-distribution (OOD) testing.</td></tr>
+              <tr><td><strong>Example (Spam)</strong></td><td>Hard-coded keywords/domains → bypassed by spammers, thousands of unmanageable rules.</td><td>ML/DL/LLM learns patterns, personalises per user, adapts via periodic retraining.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Deployment Trade-Offs &amp; Model Evolution</h3>
+        <ul>
+          <li><strong>Cloud vs. On-Premise/Edge:</strong> Cloud gives scalability &amp; easy integration at the cost of latency, privacy, and recurring spend; On-prem/Edge gives control &amp; responsiveness with hardware/maintenance burden.</li>
+          <li><strong>Evolution:</strong> Classical ML (simple, resource-efficient, structured data) → Deep Learning (high accuracy on unstructured images/audio/text, huge compute like GPT-3 ≈ 3.14×10²³ FLOPs) → LLMs (Pre-trained BERT → Generative GPT-2+ → Multi-modal → Small Language Models like Phi-mini).</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m1-complexity">
+        <h2>🧩 Five Types of Software Complexity in AI Systems</h2>
+        <div class="grid-2">
+          <div class="mini-card"><strong class="title">1. Integration Complexity</strong>Reliance on external codebases you do not control (TensorFlow, PyTorch, scikit-learn), dependency conflicts, and API versioning.</div>
+          <div class="mini-card"><strong class="title">2. Functional Complexity</strong>Autonomous decisions must be right: needs monitoring, alerts, human override, retraining, logging, and log privacy.</div>
+          <div class="mini-card"><strong class="title">3. Technical Complexity</strong>Massive compute/hardware demands (GPT-3 ≈ 3.14×10²³ FLOPs), timeliness, memory, storage, security, and scalability.</div>
+          <div class="mini-card"><strong class="title">4. Verification Complexity</strong>Probabilistic outputs require adversarial, edge-case, and OOD testing (e.g., pedestrian detection passing unit tests but failing in rain or on adversarial clothing).</div>
+          <div class="mini-card"><strong class="title">5. Human Interface Complexity</strong>Managing levels of automation, human vs. AI conflicts, and explainability in high-stakes domains.</div>
+          <div class="mini-card"><strong class="title">Core ML System Requirements (R1)</strong><strong>Reliability</strong> (silent failures), <strong>Scalability</strong>, <strong>Maintainability</strong> (reproducibility), and <strong>Adaptability</strong> (evolving data/business needs).</div>
+        </div>
+      </div>
+
+      <div class="card" id="m1-architect">
+        <h2>🧭 Role of the AI Architect: 5W+H &amp; The 4-Step Cycle</h2>
+        <h3>The 5W+H Scoping Framework</h3>
+        <p>Evaluated through <strong>cost, schedule, and performance</strong> lenses alongside compliance and security:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Question</th><th>What It Covers</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Who</strong></td><td>Users, stakeholders, and roles affected.</td></tr>
+              <tr><td><strong>What</strong></td><td>Purpose, constraints, technologies, data requirements, computational complexity.</td></tr>
+              <tr><td><strong>Why</strong></td><td>Justification for requirements, techniques, and implementation decisions.</td></tr>
+              <tr><td><strong>When</strong></td><td>Delivery timelines, retraining cycles, integration milestones.</td></tr>
+              <tr><td><strong>Where</strong></td><td>System positioning, data sources, execution environments (edge vs. cloud), storage.</td></tr>
+              <tr><td><strong>How</strong></td><td>Testing, integration, error handling, performance metrics, security, privacy, observability.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The Four-Step Architectural Cycle</h3>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>1. Analysis</strong><br/>Decompose functions &amp; sub-functions; identify key NFRs and driving metrics (cost, MTBF, usability).</div>
+          <div class="spec-step"><strong>2. Synthesis</strong><br/>Creative first-order design using patterns and tactics; identify processes &amp; technologies.</div>
+          <div class="spec-step"><strong>3. Evaluation</strong><br/>Sort &amp; prioritise concepts via modelling, systems analysis, prototyping, decision matrices.</div>
+          <div class="spec-step" style="border-top-color:var(--accent);"><strong>4. Review ★</strong><br/>Review with all stakeholders; <strong>the stakeholder makes the final decision</strong>.</div>
+        </div>
+
+        <h3>Team Roles, Artifacts &amp; Approach Selection</h3>
+        <ul>
+          <li><strong>Key Roles:</strong> Vision Holder (customer needs), Technology Expert (DBs, middleware, compute, ML frameworks), AI Engineer (builds AI components within constraints). <strong>Rule of thumb:</strong> Architecting consumes ~<strong>12–15%</strong> of project resources.</li>
+          <li><strong>Key Artifacts:</strong> CONOPS, UML/SysML diagrams (use case, block definition, activity, state transition, ICDs, IDEF0), NFR specifications, software tactics &amp; patterns.</li>
+          <li><strong>Selecting the AI Approach:</strong> Traditional ML → structured data; Deep Learning → unstructured data (images, NLP, audio); Foundation Models + RAG → knowledge-intensive, conversational, real-time info.</li>
+          <li><strong>Hybrid Neuro-Symbolic Pattern (Fraud Detection):</strong> Use a deep neural network as a high-accuracy first filter to flag off-nominal transactions, then pass tagged items to a symbolic classifier to produce the auditable reasoning chain compliance needs (resolves <em>accuracy vs. explainability</em>).</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m1-ref">
+        <h2>☁️ Microservices &amp; Cloud-Native Reference Architecture</h2>
+        <p><strong>Conversational AI Microservices Example:</strong> User → API Gateway → <em>Language Understanding</em> (stateless, scales simply) → <em>Dialog Management</em> (stateful + State DB) → <em>Knowledge Response</em> (+ Knowledge DB), with asynchronous calls to <em>Conversation Analytics</em>.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">Microservices Advantages</strong>
+            <ul>
+              <li><strong>Agility:</strong> Independent development &amp; deployment.</li>
+              <li><strong>Scalability:</strong> Scale bottleneck services independently.</li>
+              <li><strong>Resilience:</strong> Failures stay local (fault isolation).</li>
+              <li><strong>Tech Diversity:</strong> Right tool/language per service.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <strong class="title">Microservices Challenges</strong>
+            <ul>
+              <li><strong>Operational Complexity:</strong> Orchestration, monitoring, service discovery, load balancing.</li>
+              <li><strong>Communication Overhead:</strong> Added network latency.</li>
+              <li><strong>Data Consistency:</strong> Eventual consistency or distributed transactions.</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Cloud-Native AI:</strong> Containers (Docker), Orchestration (Kubernetes), Microservices, Serverless (Lambda/Cloud Functions), and Managed Platforms (AWS SageMaker/Bedrock, Google Vertex AI, Azure ML) — contrasted with legacy "lift-and-shift".</p>
+        <div class="callout tip">
+          <span class="callout-title">Practice Module 1 Questions</span>
+          Jump to <button class="btn" style="min-height:30px;padding:3px 10px;" onclick="openQuestionsFiltered('M1')">Module 1 Solved Questions (Q1.1–Q1.6)</button> to verify every concept with exam answers.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section class="section" id="sec-m2">
+      <div class="card" id="m2-views">
+        <h2>🔄 Module 2: AI Development Lifecycle (ADLC)</h2>
+        <p>Three textbook perspectives map onto one unified 5-stage lifecycle: <strong>1. Problem Framing → 2. Data → 3. Modelling → 4. Deployment → 5. Monitoring</strong> (iterative, never-ending cycle).</p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong class="title">1. Systems Engg "V" Model</strong>
+            Left side: decomposition &amp; definition (Conceptual Design → Requirements → HLD → Detailed Design). Right side: paired integration &amp; validation (Unit → Integration → System → Acceptance against CONOPS). Misalignment costs grow exponentially in AI.
+          </div>
+          <div class="mini-card">
+            <strong class="title">2A. Bottom-Up (ML / DL)</strong>
+            Starts from raw data: Data collection/preprocessing → Model building from scratch → Evaluation → Experimentation &amp; selection → Deployment.
+          </div>
+          <div class="mini-card">
+            <strong class="title">2B. Top-Down (LLMs)</strong>
+            Starts from the end goal/application and works backward: Data collection → Evaluate existing models → Fine-tuning → Optimisation (quantisation/distillation) → Deployment.
+          </div>
+        </div>
+        <div class="callout">
+          <span class="callout-title">Approach 3: Iterative ML System Development Cycle (Huyen)</span>
+          1. Project scoping → 2. Data engineering → 3. ML model development → 4. Deployment → 5. Monitoring &amp; continual learning → 6. Business analysis → loops back! (e.g., Ad-click prediction discovering 99.99% negatives, stale 2-month test data, and wrong objective—optimising impressions instead of CTR).
+        </div>
+      </div>
+
+      <div class="card" id="m2-framing">
+        <h2>📋 Stage 1: Problem Framing, CONOPS, Matrix &amp; Spectrum</h2>
+        <p><strong>CONOPS (Concept of Operations):</strong> Initial definition of the system-to-be: what it will do, how well, key constraints, data flows/feedback loops, and explicitly <strong>what it should NOT do (non-goals)</strong>.</p>
+
+        <h3>AI Business Value Matrix (T1 Fig. 4.3)</h3>
+        <div class="matrix-grid">
+          <div class="matrix-cell" style="background:var(--purple-soft);">
+            <strong>🚀 Strategic Investments</strong> (High Impact, High Complexity)<br/>
+            <small>Fraud detection, predictive maintenance, personalised healthcare, autonomous vehicles, core claim-triage models.</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--success-soft);">
+            <strong>⚡ Quick Wins</strong> (High Impact, Low Complexity)<br/>
+            <small>Email categorisation, FAQ chatbots, customer segmentation, basic recommendations, sentiment analysis.</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--danger-soft);">
+            <strong>⛔ Avoid / Reconsider</strong> (Low Impact, High Complexity)<br/>
+            <small>Complex automation for simple tasks; technology-first projects without clear ROI.</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--accent-soft);">
+            <strong>📌 Low Priority</strong> (Low Impact, Low Complexity)<br/>
+            <small><strong>Document tagging</strong>, simple visualisation, automated reporting, basic internal chatbots.</small>
+          </div>
+        </div>
+
+        <h3>AI–Human Interaction Spectrum (T1 Fig. 4.4)</h3>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>1. Manual Operation</strong><br/>Human chooses, AI observes.</div>
+          <div class="spec-step"><strong>2. Decision Support</strong><br/>AI recommends, human decides (e.g., high-value ₹5L+ claims).</div>
+          <div class="spec-step"><strong>3. Shared Control</strong><br/>AI acts, human confirms.</div>
+          <div class="spec-step"><strong>4. Supervised Autonomy</strong><br/>AI operates, human oversees.</div>
+          <div class="spec-step"><strong>5. Full Autonomy</strong><br/>AI operates independently (e.g., low-risk &lt;₹10k claims).</div>
+        </div>
+
+        <h3>AI System Success Metrics Framework (T1 Fig. 4.5)</h3>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Technical Performance</strong>Accuracy/Performance (Precision, Recall, F1, AUC-ROC, latency, throughput) &amp; Robustness/Reliability (drift resilience, uptime, edge cases).</div>
+          <div class="mini-card"><strong class="title">Business Impact</strong>Financial/Operational (ROI, revenue, cost reduction, TCO, turnaround time) &amp; Strategic/Adoption (market share, usage rate, Netflix take-rate).</div>
+          <div class="mini-card"><strong class="title">User Experience &amp; Ethics</strong>Usability/Fairness (CSAT, SUS, demographic parity, disparate impact) &amp; Transparency/Privacy (explainability score, traceability).</div>
+        </div>
+        <p><strong>Framing ML Problems:</strong> Tie ML metrics to business metrics. Decouple conflicting objectives (e.g., separate <code>quality_model</code> and <code>engagement_model</code> combined via tunable weights α, β without retraining). Reframe high-cardinality N-way classification as regression scoring when classes change frequently.</p>
+      </div>
+
+      <div class="card" id="m2-stages">
+        <h2>🛠️ Stages 2–5: Data, Modelling, Deployment &amp; Monitoring</h2>
+        <h3>Stage 2: Data &amp; Quality</h3>
+        <ul>
+          <li><strong>Data Store Requirements:</strong> Volume/velocity, formats (structured/unstructured), timeliness, NFRs/governance (backups, compliance), and support ops.</li>
+          <li><strong>Quality Checks:</strong> Completeness, corruption, time-span regularity, format &amp; range validation, automated drift/anomaly/bias testing.</li>
+          <li><strong>Training Data &amp; Labels:</strong> Hand labels (slow, costly, label multiplicity) vs. Natural labels (inferred from clicks; watch feedback loop length). When labels are scarce: weak supervision, semi-supervision, transfer learning, active learning.</li>
+        </ul>
+
+        <h3>Stage 3: Four Phases of Model Development (R1 Ch. 6)</h3>
+        <ol>
+          <li><strong>Phase 1 — Before ML:</strong> Start with a simple non-ML heuristic/rule baseline.</li>
+          <li><strong>Phase 2 — Simplest ML Models:</strong> Validate problem framing &amp; data; build the end-to-end pipeline.</li>
+          <li><strong>Phase 3 — Optimising Simple Models:</strong> Tune objectives, hyperparameters, features, data, ensembles.</li>
+          <li><strong>Phase 4 — Complex Models:</strong> Move to deep learning only after simple models plateau.</li>
+        </ol>
+
+        <h3>Stage 4 &amp; 5: Blue &amp; Gold Deployment + Canary Checks</h3>
+        <ul>
+          <li><strong>"Blue and Gold" Deployment:</strong> <em>Blue</em> runs live in production while <em>Gold</em> (new staging pipeline) connects to production data for comparative validation (metrics/A/B). Once validated, Gold becomes production and Blue stays warm for instant rollback.</li>
+          <li><strong>Production Canary Checks:</strong> Inject known canary inputs with expected outputs into the live pipeline; deviations immediately trigger alerts for drift or pipeline failures.</li>
+          <li><strong>Continual Learning Progression:</strong> Manual stateless retraining → Automated retraining → Automated stateful training (fine-tuning) → Continual learning.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m2-ops">
+        <h2>⚡ Agile vs. Waterfall &amp; DevOps vs. MLOps vs. LLMOps</h2>
+        <p><strong>Agile with Architecting wins for AI:</strong> Waterfall ignores iterative experimentation and delays integration (case study: shifting fraud detection from waterfall to 3-week Agile sprints with synthetic data cut fraud losses by <strong>37%</strong>). Risks of Agile alone: missing a major interface or losing architectural coherence.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>DevOps</th><th>MLOps</th><th>LLMOps</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Focus</strong></td><td>Build, test &amp; release software reliably.</td><td>Operationalise ML models &amp; keep them healthy.</td><td>Adapt, serve &amp; govern pre-trained LLMs.</td></tr>
+              <tr><td><strong>What Is Versioned</strong></td><td>Code, configuration, containers.</td><td>Code + <strong>data, models, features, hyperparameters</strong>.</td><td>Prompts, fine-tuning data, <strong>LoRA adapters, RAG indices, model versions</strong>.</td></tr>
+              <tr><td><strong>Testing</strong></td><td>Unit &amp; integration tests (deterministic).</td><td>+ Data validation, model evaluation, canary checks.</td><td>+ Output-quality evaluation, guardrails, user feedback.</td></tr>
+              <tr><td><strong>Deployment</strong></td><td>Containers, blue-green, feature flags.</td><td>Blue &amp; Gold, shadow, canary, A/B.</td><td>Private, public API, or hybrid; quantised, batched serving.</td></tr>
+              <tr><td><strong>Monitoring</strong></td><td>Uptime, latency, errors.</td><td>+ Data drift &amp; ML quality metrics.</td><td>+ Hallucinations, response quality, cost/req, satisfaction.</td></tr>
+              <tr><td><strong>Improvement Loop</strong></td><td>Bug fixes, new releases.</td><td>Retraining on new data.</td><td>Prompt/context engineering, fine-tuning, RLHF.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <span class="callout-title">Best-of-Breed LLMOps Stack (Memorize for MCQs!)</span>
+          <strong>Fine-tuning:</strong> Hugging Face Transformers + PEFT (LoRA/adapters) → <strong>Scaling Training:</strong> DeepSpeed (ZeRO, mixed precision) → <strong>Serving:</strong> Text Generation Inference (<strong>TGI</strong> — streaming &amp; auto-batching) → <strong>API Layer:</strong> FastAPI (async REST) → <strong>Monitoring:</strong> Weights &amp; Biases (W&amp;B).
+        </div>
+      </div>
+
+      <div class="card" id="m2-components">
+        <h2>🧱 Core AI System Components</h2>
+        <h3>Data Lakes vs. Data Warehouses</h3>
+        <ul>
+          <li><strong>Data Lake:</strong> Reservoir of raw native data (structured, semi-structured, unstructured); <strong>schema-on-read</strong>; ideal for clickstreams, logs, images, exploratory ML.</li>
+          <li><strong>Data Warehouse:</strong> Curated, structured repository; <strong>schema-on-write</strong>; optimised for BI reports and dashboards. <em>Synergy: raw lands in Lake → cleansed/enriched → Warehouse.</em></li>
+        </ul>
+
+        <h3>6 Specialized Database Types for AI</h3>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Relational (RDBMS)</strong>Tables, SQL, ACID (PostgreSQL, MySQL). Best for structured transactions &amp; provenance.</div>
+          <div class="mini-card"><strong class="title">Document (NoSQL)</strong>Flexible JSON/BSON, BASE, sharding (MongoDB). Semi-structured data at scale.</div>
+          <div class="mini-card"><strong class="title">Key-Value / In-Memory</strong>Sub-millisecond reads (Redis, Memcached, DynamoDB). Sessions, caching, online features.</div>
+          <div class="mini-card"><strong class="title">Graph DB</strong>Nodes &amp; edges (Neo4j, Neptune). Multi-hop relationships ("bought together", fraud rings).</div>
+          <div class="mini-card"><strong class="title">Vector DB</strong>Store &amp; index embeddings (FAISS, Pinecone, Weaviate, Qdrant, Milvus). Semantic similarity / RAG.</div>
+          <div class="mini-card"><strong class="title">Object Store</strong>Raw unstructured blobs, minimal indexing (S3, Azure Blob, GCS). Training datasets &amp; artifacts.</div>
+        </div>
+
+        <h3>Feature Store, Training Infra, Registry, Serving &amp; Observability</h3>
+        <ul>
+          <li><strong>Feature Store:</strong> Solves 3 problems: (1) <em>Feature management</em> (share/discover), (2) <em>Feature computation</em> (compute once, reuse), (3) <em>Feature consistency</em> (unify batch &amp; streaming logic to eliminate training–serving skew) + central drift monitoring.</li>
+          <li><strong>Distributed Training:</strong> Data parallelism (split data), Model parallelism (split layers), Pipeline parallelism (micro-batches), Tensor parallelism (split tensor ops), ZeRO/DeepSpeed (shard optimizer/model states).</li>
+          <li><strong>Workflow &amp; Resource Orchestration:</strong> Cron (fixed times), Slurm (job queues), Kubernetes (machine/container orchestration), DAG managers (Airflow, Argo, Prefect, Kubeflow, Metaflow).</li>
+          <li><strong>Model Registry / Store:</strong> Stores architecture, parameters, featurise/predict code, dependencies/containers, training data lineage, experiment tags — enables auditability &amp; quick rollback.</li>
+          <li><strong>Observability Stack:</strong> Every pipeline stage emits telemetry to the <em>Pipeline Operations Store</em> → dashboards, alerts (Prometheus), correlation across bottlenecks ("nervous system of the AI pipeline").</li>
+          <li><strong>Build vs. Buy (3 Factors):</strong> (1) Company stage (buy early), (2) Competitive advantage (build core differentiators), (3) Maturity of available tools (build if immature).</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m2-cases">
+        <h2>🏦 Module 2 Business Case Studies Compared</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ADLC Stage</th><th>Case 1: Loan Approval &amp; Credit Risk</th><th>Case 2: Banking Customer-Support Assistant</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Problem / CONOPS</strong></td><td>Predict default probability; cut 3–5 days to minutes; Approve / Refer / Reject.</td><td>24/7 multilingual Q&amp;A grounded in approved policy docs; never leak PII or transfer funds.</td></tr>
+              <tr><td><strong>Data</strong></td><td>Structured banking, bureau, KYC, transaction tables (risk: duplicates, leakage).</td><td>Unstructured FAQs, brochures, policies indexed in Vector DB (risk: stale docs).</td></tr>
+              <tr><td><strong>Modelling</strong></td><td>Train ML models (Logistic Regression, RF, XGBoost); prefer high-risk recall over raw accuracy.</td><td>Top-down LLM + <strong>RAG</strong> (starting point) + optional PEFT/LoRA fine-tuning.</td></tr>
+              <tr><td><strong>Data Prep</strong></td><td>Feature engineering (DTI, credit utilisation) via Feature Store.</td><td>Document chunking, embedding, retrieval, policy checks, context construction.</td></tr>
+              <tr><td><strong>Deployment</strong></td><td>Shadow / Blue-Gold / Canary rollout with rollback into loan workflow.</td><td>API &amp; Security gateway → Orchestrator → Vector DB + TGI LLM Serving → Guardrails.</td></tr>
+              <tr><td><strong>Monitoring</strong></td><td>Data/feature drift, default rate spike during economic slowdown (ML failure, not code bug).</td><td>Hallucinations, doc freshness (wrong fee from old policy doc = retrieval/data freshness failure), latency.</td></tr>
+              <tr><td><strong>Human Loop</strong></td><td>Credit-officer review for referrals/overrides.</td><td>Human customer-service escalation for uncertain/high-risk queries.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">Practice Module 2 Questions</span>
+          Jump to <button class="btn" style="min-height:30px;padding:3px 10px;" onclick="openQuestionsFiltered('M2')">Module 2 Solved Questions (Q2.1–Q2.14 + 4 Practice Numericals)</button>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section class="section" id="sec-m3">
+      <div class="card" id="m3-styles">
+        <h2>⚙️ Module 3: Styles, Patterns &amp; Tactics</h2>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Architectural Style</strong>Organises the <em>entire</em> system (components, connectors, data flow). Examples: Microservices, REST, Event-based (Pub-Sub), Layered.</div>
+          <div class="mini-card"><strong class="title">Architectural Tactic</strong>A first-order design choice solving one <em>specific</em> problem. Examples: Heartbeat, Ping-echo, N-party voting, Canary testing, Versioned models.</div>
+          <div class="mini-card"><strong class="title">Architectural Pattern</strong>A strategic <em>combination of tactics</em> solving a recurring complex problem. Examples: Pipe-and-filter pipeline, Blackboard, Distributed store, Shadow/Canary/Blue-Green.</div>
+        </div>
+      </div>
+
+      <div class="card" id="m3-modes">
+        <h2>⚡ Prediction Processing Modes (Axis 2 of AI Architecture)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>When Computed</th><th>Inputs Known?</th><th>Features Used</th><th>Optimises For</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Batch</strong></td><td>Periodically / triggered</td><td>Yes (all upfront)</td><td>Batch (static)</td><td>High throughput</td><td>Monthly telecom churn scores, nightly recommendations</td></tr>
+              <tr><td><strong>Online (Sync)</strong></td><td>On request</td><td>No</td><td>Precomputed batch</td><td>Low latency</td><td>Complaint chatbot, translation</td></tr>
+              <tr><td><strong>Streaming</strong></td><td>On request with live data</td><td>No</td><td>Batch + streaming (dynamic)</td><td>Low latency + freshness</td><td>SIM-swap fraud (last 10 min), Uber ETA</td></tr>
+              <tr><td><strong>Hybrid</strong></td><td>Popular/heavy offline, rest online</td><td>Mixed</td><td>Both</td><td>Balanced cost &amp; latency</td><td>Precompute restaurant recs; compute dish recs online</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="m3-data">
+        <h2>🔀 Data Architecture, Brokers, Storage &amp; Quality</h2>
+        <h3>Modes of Dataflow &amp; Message Brokers</h3>
+        <ul>
+          <li><strong>3 Dataflow Modes:</strong> (1) Through Databases (shared DB, slow for low latency), (2) Through Services (request-driven REST/RPC), (3) Real-Time Transport via a <strong>Broker</strong> (Pub-Sub like Kafka/Kinesis or Queue like RabbitMQ).</li>
+          <li><strong>Broker Advantage:</strong> Reduces connections from <strong>P × C</strong> (point-to-point) to <strong>P + C</strong>; adding 1 consumer adds only 1 connection instead of P. Also provides <strong>decoupling</strong> and <strong>persistence/buffering</strong>.</li>
+        </ul>
+
+        <h3>ETL vs. ELT &amp; OLTP vs. OLAP</h3>
+        <div class="grid-2">
+          <div class="mini-card"><strong class="title">ETL vs. ELT</strong><strong>ETL</strong> transforms before loading (keeps only clean rows; rigid). <strong>ELT</strong> loads raw data first into a lake/warehouse and transforms on read (preserves raw history if rules change).</div>
+          <div class="mini-card"><strong class="title">OLTP vs. OLAP</strong><strong>OLTP</strong> = fast single-row transactions → <strong>Row-major</strong> storage (CSV/RDBMS). <strong>OLAP</strong> = aggregating few columns over millions of rows → <strong>Column-major</strong> storage (Parquet).</div>
+        </div>
+
+        <h3>Data Cleaning vs. Validation Gates</h3>
+        <ul>
+          <li><strong>Imputation &amp; Outliers:</strong> Use <strong>Median</strong> instead of Mean when extreme outliers exist. Use the <strong>IQR rule</strong> (<code>Q3 + 1.5×IQR</code>) over <code>z &gt; 3</code> because extreme outliers inflate both mean and SD, masking themselves from z-score detection!</li>
+          <li><strong>Validation Gates (e.g., Amazon Deequ on Spark):</strong> Unlike cleaning (which repairs), validation declaratively enforces constraints (completeness, uniqueness, range) and <strong>blocks bad datasets</strong> from reaching training/serving.</li>
+          <li><strong>Label Quality:</strong> Measure inter-annotator agreement using <strong>Cohen's Kappa (κ)</strong> which adjusts raw agreement for chance agreement.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m3-pitfalls">
+        <h2>🚨 Critical Data Pitfalls &amp; Privacy (DPDP Act 2023)</h2>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Data Leakage</strong>Never fit scalers, imputers, or apply <strong>SMOTE</strong> before splitting train/test! Split time-series chronologically, never randomly.</div>
+          <div class="mini-card"><strong class="title">Class Imbalance</strong>Accuracy misleads on rare events (e.g., 0.1% fraud → lazy model gets 99.9% accuracy!). Use Precision/Recall, cost-sensitive metrics, or SMOTE on <strong>training split only</strong>.</div>
+          <div class="mini-card"><strong class="title">Training–Serving Skew</strong>Offline batch &amp; online streaming pipelines compute the "same" feature differently. Fix via a <strong>Feature Store</strong>, unified DSL (Michelangelo), or logging serving features for training.</div>
+        </div>
+        <div class="callout warn">
+          <span class="callout-title">Privacy &amp; Compliance — India's DPDP Act 2023</span>
+          Apply data minimisation and pseudonymisation (salted hashing). Key laws: <strong>GDPR</strong> (72-hr breach notice), <strong>CCPA</strong>, and <strong>India's DPDP Act 2023</strong> (Rules notified Nov 2025; verifiable parental consent for users under 18; 72-hr breach notification to Data Protection Board; penalties up to <strong>₹250 crore</strong>).
+        </div>
+      </div>
+
+      <div class="card" id="m3-serving">
+        <h2>🚀 Model Serving: Packaging, Protocols, Managed &amp; Edge</h2>
+        <h3>Packaging &amp; REST vs. gRPC</h3>
+        <ul>
+          <li><strong>Packaging:</strong> Containerise versioned model + featurisation code + dependencies in <strong>Docker</strong>; export via <strong>ONNX / TensorRT</strong> (server acceleration) or <strong>TF Lite / LiteRT / TorchScript</strong> (edge).</li>
+          <li><strong>REST vs. gRPC:</strong> <strong>REST</strong> uses stateless HTTP verbs (GET/POST/PUT/DELETE) + JSON text → ideal for public/web/mobile APIs. <strong>gRPC</strong> uses an IDL (Protocol Buffers) with compact binary marshaling (~2.5× smaller than JSON) → ideal for high-volume internal microservice calls &amp; streaming tokens.</li>
+        </ul>
+
+        <h3>Amazon SageMaker Managed Inference Modes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Payload Limit</th><th>Timeout</th><th>Best Workload</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Real-Time</strong></td><td>≤ 25 MB</td><td>60 s</td><td>Sustained, low-latency online traffic.</td></tr>
+              <tr><td><strong>Serverless</strong></td><td>≤ 4 MB</td><td>60 s</td><td>Intermittent, unpredictable traffic (pay-per-use, zero idle cost).</td></tr>
+              <tr><td><strong>Asynchronous</strong></td><td>≤ 1 GB</td><td>Up to 1 hr</td><td>Large payloads (videos/docs) &amp; long processing via queue.</td></tr>
+              <tr><td><strong>Batch Transform</strong></td><td>GBs+</td><td>Hours/days</td><td>Offline scoring of entire known datasets (no persistent endpoint).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Edge vs. Cloud vs. Hybrid &amp; Quantisation</h3>
+        <ul>
+          <li><strong>Edge-Only:</strong> Works offline, ultra-low latency, local privacy, zero cloud/bandwidth fee — but tight memory/battery requires compression and harder updates.</li>
+          <li><strong>Hybrid:</strong> Lightweight fast model on-device triages easy cases; hard/uncertain cases route to cloud when connectivity allows.</li>
+          <li><strong>Int8 Quantisation:</strong> Converts float32 (4 bytes/param) → int8 (1 byte/param) = <strong>4× memory reduction</strong> and faster inference. Always <strong>re-check accuracy &amp; rare-class recall</strong> afterward!</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m3-rollout">
+        <h2>🛡️ Safe Deployment &amp; Rollout Patterns</h2>
+        <div class="grid-2">
+          <div class="mini-card"><strong class="title">Shadow Deployment</strong>Copies live traffic to new model, logs predictions without serving to users. <em>Zero user risk</em>, but doubles inference compute and gives no user-interaction feedback.</div>
+          <div class="mini-card"><strong class="title">Canary Release</strong>Routes small growing share (1% → 5% → 10%) via sticky hashing. Balances <em>validation speed vs. blast radius</em>.</div>
+          <div class="mini-card"><strong class="title">A/B Testing</strong>Random user split measuring business lift with statistical significance (<code>|z| &gt; 1.96</code> at 5% level). Must run long enough for adequate sample size.</div>
+          <div class="mini-card"><strong class="title">Blue / Green (Blue &amp; Gold)</strong>Two parallel environments; switch traffic after validation, keeping previous environment warm for instant rollback.</div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">Practice Module 3 Questions</span>
+          Jump to <button class="btn" style="min-height:30px;padding:3px 10px;" onclick="openQuestionsFiltered('M3')">Module 3 Solved Questions (Q3.1–Q3.12)</button>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOLVED QUESTIONS ==================== -->
+    <section class="section" id="sec-questions">
+      <div class="card" style="padding:16px 18px;">
+        <h2 style="margin-bottom:8px;">✅ All 36 Solved Questions (Sample Bank + M2 Practice)</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Use <strong>Self-Test Mode</strong> to hide all solutions and test yourself actively. Check off questions as you master them—progress saves automatically on your device.</p>
+        <div class="toolbar" id="qFilters">
+          <button class="btn active-filter" data-filter="ALL">All (36)</button>
+          <button class="btn" data-filter="M1">Module 1 (6)</button>
+          <button class="btn" data-filter="M2">Module 2 (18)</button>
+          <button class="btn" data-filter="M3">Module 3 (12)</button>
+          <button class="btn" data-filter="NUM">Numericals Only (18)</button>
+          <button class="btn primary" id="toggleAllBtn">🙈 Self-Test Mode (Hide All)</button>
+        </div>
+      </div>
+      <div id="questionsContainer"></div>
+    </section>
+
+    <!-- ==================== INTERACTIVE QUIZ ==================== -->
+    <section class="section" id="sec-quiz">
+      <div class="card">
+        <h2>🧠 Interactive Exam MCQ Practice (15 Questions)</h2>
+        <p>Includes all 5 official <em>Check Your Understanding</em> MCQs from Module 2 plus 10 high-yield scenario MCQs spanning Modules 1–3. Tap an option for instant grading and explanation.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <div style="font-weight:800;font-size:16px;color:var(--primary-dark);">Score: <span id="quizScore">0</span> / <span id="quizAnswered">0</span> answered (15 total)</div>
+          <button class="btn" id="resetQuizBtn">↺ Reset Quiz</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- ==================== FORMULAS ==================== -->
+    <section class="section" id="sec-formulas">
+      <div class="card">
+        <h2>📐 Master Formula &amp; Quick-Reference Cheat Sheet</h2>
+        <p>Every calculation tested across Modules 1, 2, and 3—along with the exact exam traps to watch out for.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Formula / Rule</th><th>Exam Trap to Avoid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Microservices vs. Monolith</strong></td><td><code>Microservices = Σ rᵢ</code><br/><code>Monolith = N_services × max(rᵢ)</code></td><td>Monolith replicates ALL services to match the single busiest bottleneck service.</td></tr>
+              <tr><td><strong>Cost-Sensitive Error</strong></td><td><code>Total Cost = (FP × Cost_FP) + (FN × Cost_FN)</code></td><td>Never pick by accuracy alone on rare classes; compute total business cost.</td></tr>
+              <tr><td><strong>Build vs. Buy Break-Even</strong></td><td><code>F_build + v_build·V = F_buy + v_buy·V</code></td><td>Below break-even → lower fixed cost (Buy); above break-even → lower variable cost (Build).</td></tr>
+              <tr><td><strong>GPU Training Time &amp; Cost</strong></td><td><code>Time(s) = Total_Ops / (N_GPU × Ops/s)</code><br/><code>Cost = N_GPU × Hours × Rate/GPU-hr</code></td><td>Under ideal linear scaling, halving GPUs doubles time but keeps <strong>total GPU-hours &amp; cost identical</strong>!</td></tr>
+              <tr><td><strong>LLM Memory &amp; LoRA</strong></td><td><code>Memory(bytes) = Params × Bytes/param</code><br/><code>GPUs = ⌈Memory / GPU_VRAM⌉</code></td><td>Always <strong>round UP</strong> GPU count. LoRA cuts trainable params 10,000×, NOT memory 10,000× (frozen base weights stay loaded).</td></tr>
+              <tr><td><strong>Storage &amp; Serving Cost</strong></td><td><code>Yr Storage = Daily × Copies × 365</code><br/><code>Req/hr = RPS × 3600 × Utilisation</code><br/><code>Cost/1k = (Hourly_Cost / Req/hr) × 1000</code></td><td>Halving utilisation <strong>doubles</strong> cost per 1,000 requests (fixed server cost split across half the requests).</td></tr>
+              <tr><td><strong>Server / Worker Sizing</strong></td><td><code>RPS/worker = 1000 / Latency(ms)</code><br/><code>Workers = ⌈Peak_RPS / (RPS/worker × Target_Util)⌉</code></td><td>Always multiply worker capacity by target utilisation (e.g., 0.6 or 0.7) and <strong>round UP</strong>.</td></tr>
+              <tr><td><strong>Availability &amp; Chained Downtime</strong></td><td><code>Mins/30d = 30 × 24 × 60 = 43,200</code><br/><code>A_chain = A₁ × A₂ × ... × Aₙ</code><br/><code>Downtime = (1 − A_chain) × 43,200</code></td><td>Chaining 3 services roughly <strong>triples</strong> downtime! Set end-to-end target first.</td></tr>
+              <tr><td><strong>Average vs. Tail Latency (p95)</strong></td><td><code>Avg = Σ(nᵢ·tᵢ)/N</code>; <code>p95</code> = 95th percentile sorted fastest → slowest.</td><td>Average hides slow tail requests; always specify SLA targets in <strong>p95 or p99</strong> in CONOPS.</td></tr>
+              <tr><td><strong>PSI Drift Score</strong></td><td><code>PSI = Σ (new − old) × ln(new / old)</code><br/>Alert threshold: <strong>PSI &gt; 0.20</strong></td><td>Every band term is positive! Needs <strong>no true labels</strong>—uses predicted score shares only.</td></tr>
+              <tr><td><strong>Broker Connections</strong></td><td><code>Point-to-Point = P × C</code><br/><code>Broker = P + C</code></td><td>Adding 1 consumer adds <strong>P</strong> links (P2P) vs. only <strong>1</strong> link (Broker).</td></tr>
+              <tr><td><strong>IQR vs. Z-Score Outliers</strong></td><td><code>IQR = Q3 − Q1</code>; <code>Upper = Q3 + 1.5·IQR</code><br/><code>z = (x − μ) / σ</code></td><td>Extreme outliers inflate μ and σ, causing <code>z &gt; 3</code> to miss them (masking effect); IQR resists outliers.</td></tr>
+              <tr><td><strong>Cohen's Kappa (κ)</strong></td><td><code>p_o = Agreed / Total</code><br/><code>κ = (p_o − p_e) / (1 − p_e)</code></td><td>Adjusts raw agreement for random chance agreement <code>p_e</code>.</td></tr>
+              <tr><td><strong>SMOTE Synthetic Point</strong></td><td><code>x_new = x + λ · (x_nn − x)</code></td><td>Apply strictly to the <strong>training split only</strong> (after train/test split) to prevent data leakage.</td></tr>
+              <tr><td><strong>Int8 Quantisation</strong></td><td><code>fp32 = 4 B</code>, <code>fp16 = 2 B</code>, <code>int8 = 1 B</code><br/><code>fp32 → int8 = 4× smaller</code></td><td>Always re-verify <strong>accuracy and rare-class recall</strong> after quantising.</td></tr>
+              <tr><td><strong>Latency Budget &amp; Cache</strong></td><td><code>Headroom = Budget − Σ Stage_Latencies</code><br/><code>L_avg = h·L_hit + (1−h)·L_miss</code></td><td>Adding a stage exceeding headroom forces cutting another stage (quantisation, caching, ANN).</td></tr>
+              <tr><td><strong>Canary Duration</strong></td><td><code>Time(s) = Target_Reqs / (Total_RPS × Share)</code></td><td>Convert % to decimal (2% = 0.02). Trade-off: faster verdict vs. larger blast radius.</td></tr>
+              <tr><td><strong>A/B Test Z-Score</strong></td><td><code>z = (p₂ − p₁) / SE</code><br/>Significant at 5% if <strong>|z| &gt; 1.96</strong></td><td>Quartering sample size <strong>doubles SE</strong> (<code>SE ∝ 1/√n</code>), halving z-score!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 Quick Interactive Calculator (Check Your Practice Arithmetic!)</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">Worker / Server Sizing Calculator</strong>
+            <div style="display:grid;gap:8px;margin-top:8px;">
+              <label style="font-size:13px;">Peak RPS: <input type="number" id="calcRps" value="500" style="width:90px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></label>
+              <label style="font-size:13px;">Latency (ms): <input type="number" id="calcLat" value="40" style="width:90px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></label>
+              <label style="font-size:13px;">Max Utilisation (%): <input type="number" id="calcUtil" value="60" style="width:90px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></label>
+              <div id="calcWorkerOut" class="formula-box" style="margin:4px 0 0;"></div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <strong class="title">Chained Availability Calculator (30-Day Month)</strong>
+            <div style="display:grid;gap:8px;margin-top:8px;">
+              <label style="font-size:13px;">Single Service Avail (%): <input type="number" step="0.01" id="calcAvail" value="99.95" style="width:95px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></label>
+              <label style="font-size:13px;">Chained Services (N): <input type="number" id="calcN" value="3" style="width:95px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></label>
+              <div id="calcAvailOut" class="formula-box" style="margin:4px 0 0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mobile Bottom Bar -->
+<nav class="bottom-bar" aria-label="Quick Mobile Navigation">
+  <button class="bottom-btn active" data-tab="overview"><span class="ico">🧭</span>Home</button>
+  <button class="bottom-btn" data-tab="m1"><span class="ico">📚</span>Notes</button>
+  <button class="bottom-btn" data-tab="questions"><span class="ico">✅</span>36 Qs</button>
+  <button class="bottom-btn" data-tab="quiz"><span class="ico">🧠</span>Quiz</button>
+  <button class="bottom-btn" data-tab="formulas"><span class="ico">📐</span>Formulas</button>
+</nav>
+
+<script>
+// ================= DATA: ALL 36 SOLVED QUESTIONS =================
+const QUESTIONS = [
+  // MODULE 1
+  {
+    id: "Q1.1", mod: "M1", num: false,
+    title: "Six-Layer AI Technology Stack — Crop-Disease Mobile App",
+    prompt: "Map six components of a rural crop-disease CNN app onto the six-layer AI technology stack: (i) GPUs for training, (ii) image resize/label/store pipeline, (iii) trained CNN, (iv) inference runner, (v) farmer mobile app, (vi) weekly 'unknown disease' tracker.",
+    answer: `<ul>
+      <li><strong>(i) GPUs used to train the classifier:</strong> <strong>Hardware layer</strong> — provides raw compute/acceleration.</li>
+      <li><strong>(ii) Pipeline that resizes, labels, and stores leaf images:</strong> <strong>Data layer</strong> — handles ingestion, preprocessing, labelling, and storage.</li>
+      <li><strong>(iii) The trained CNN:</strong> <strong>Model layer</strong> — holds the learned model artifact and weights.</li>
+      <li><strong>(iv) Component running the CNN on each uploaded photo:</strong> <strong>Inference layer</strong> — executes the model on new production inputs.</li>
+      <li><strong>(v) Farmer-facing mobile app:</strong> <strong>Application layer</strong> — integrates AI into the end-user interface.</li>
+      <li><strong>(vi) Weekly job tracking 'unknown disease' rate:</strong> <strong>Monitoring layer</strong> — tracks post-deployment health, drift, and output quality.</li>
+    </ul>`
+  },
+  {
+    id: "Q1.2", mod: "M1", num: false,
+    title: "5W+H Scoping Framework — 'Where' and 'How'",
+    prompt: "Using the 5W+H framework, write one concrete question the architect should ask for 'Where' and one for 'How' for the crop-disease app.",
+    answer: `<ul>
+      <li><strong>Where:</strong> <em>"Where will CNN inference execute (on-device at the edge for offline rural use vs. on cloud servers), and where will uploaded leaf photos and labelled training datasets be stored?"</em></li>
+      <li><strong>How:</strong> <em>"How will the app handle blurry photos or low-confidence diagnoses (error handling/fallback), and how will diagnostic accuracy, latency, and farmer data privacy be tested and secured?"</em></li>
+    </ul>`
+  },
+  {
+    id: "Q1.3", mod: "M1", num: false,
+    title: "Four Steps of the Architectural Cycle",
+    prompt: "Name the four steps of the architectural cycle in order and state who takes the final decision at the last step.",
+    answer: `<ol>
+      <li><strong>Analysis:</strong> Decompose functions/sub-functions and identify key NFRs and driving metrics (cost, MTBF, usability).</li>
+      <li><strong>Synthesis:</strong> Create first-order designs using architectural patterns, tactics, processes, and technologies.</li>
+      <li><strong>Evaluation:</strong> Sort and prioritise candidate options via modelling, systems analysis, prototyping, and decision matrices.</li>
+      <li><strong>Review:</strong> Present ranked concepts and trade-offs with all stakeholders.</li>
+    </ol>
+    <p><strong>Who takes the final decision?</strong> The <strong>stakeholder</strong> takes the final decision at Step 4 (Review).</p>`
+  },
+  {
+    id: "Q1.4", mod: "M1", num: false,
+    title: "Two Most Critical NFRs & Architectural Techniques (Crop-Disease App)",
+    prompt: "From performance, scalability, efficiency, reliability, security, and explainability, pick the two most critical requirements for rural farmers on low-end phones with weak connectivity, justify, and name one technique for each.",
+    answer: `<ul>
+      <li><strong>1. Efficiency (and Performance):</strong> Farmers use low-end smartphones on weak/intermittent networks, so the model must run fast with minimal memory, battery, and bandwidth.<br/>
+      <em>Technique:</em> <strong>Model compression (int8 quantisation, pruning, or knowledge distillation)</strong> paired with an on-device lightweight CNN (e.g., MobileNet via TensorFlow Lite / LiteRT) for offline inference.</li>
+      <li><strong>2. Reliability:</strong> A wrong diagnosis can lead a farmer to spray the wrong pesticide and ruin a harvest.<br/>
+      <em>Technique:</em> <strong>Confidence thresholding with a safe fallback</strong> (flagging uncertain photos as "unknown disease" and routing them to a human agronomist) plus continuous drift monitoring.</li>
+    </ul>
+    <p><em>(Note: <strong>Explainability</strong> via visual Grad-CAM/saliency overlays highlighting diseased leaf spots is also an excellent justified choice.)</em></p>`
+  },
+  {
+    id: "Q1.5", mod: "M1", num: true,
+    title: "Microservices vs. Monolith Instance Sizing",
+    prompt: "A conversational AI system has 4 services needing peak replicas: Language Understanding = 10, Dialog Management = 2, Knowledge Response = 3, Conversation Analytics = 1. (i) Compare total service instances under Microservices vs. Monolith. (ii) State one advantage and one challenge of microservices.",
+    answer: `<div class="formula-box">Microservices = Σ rᵢ = 10 + 2 + 3 + 1 = <strong>16 service instances</strong><br/>
+Monolith = N_services × max(rᵢ) = 4 × 10 = <strong>40 service instances</strong> (10 copies of the 4-service monolith)</div>
+    <p>Because the bottleneck service (Language Understanding) needs 10 replicas, the monolith must be duplicated 10 times, wasting 24 unnecessary copies of the other 3 services.</p>
+    <ul>
+      <li><strong>Advantage:</strong> <strong>Independent scalability</strong> (scale only the busy NLP service), independent deployment/agility, or fault isolation.</li>
+      <li><strong>Challenge:</strong> <strong>Operational complexity</strong> (orchestration, service discovery, distributed monitoring), extra network latency, or distributed data consistency.</li>
+    </ul>`
+  },
+  {
+    id: "Q1.6", mod: "M1", num: false,
+    title: "Hybrid Neuro-Symbolic Architecture (Fraud Detection)",
+    prompt: "A deep network detects subtle credit-card fraud accurately but cannot give the step-by-step reasoning compliance demands; a symbolic engine gives clear rules but misses subtle fraud. How should an architect combine them, and what trade-off does this resolve?",
+    answer: `<p><strong>Proposed Architecture (Two-Stage Hybrid Pipeline):</strong></p>
+    <ol>
+      <li><strong>Stage 1 (Deep Neural Network):</strong> Acts as a high-accuracy first filter scanning all incoming transactions and flagging subtle off-nominal/suspicious ones.</li>
+      <li><strong>Stage 2 (Symbolic Reasoning Engine):</strong> Evaluates only the flagged transactions against explicit compliance rules to produce an auditable, step-by-step reasoning chain for regulators.</li>
+    </ol>
+    <p><strong>Trade-off Resolved:</strong> <strong>Predictive accuracy vs. interpretability / explainability</strong>.</p>`
+  },
+
+  // MODULE 2
+  {
+    id: "Q2.1", mod: "M2", num: false,
+    title: "AI Business Value Matrix — Motor Insurance Claims",
+    prompt: "Place (i) an automated motor-insurance claim-triage model and (ii) a project to automatically tag scanned claim documents by type into the AI Business Value Matrix.",
+    answer: `<ul>
+      <li><strong>(i) Claim-triage model:</strong> <strong>Strategic Investments</strong> (High Business Impact, High Implementation Complexity) — automates core high-value decisions with major cost/speed impact, but carries high fraud, financial, edge-case, and regulatory complexity.</li>
+      <li><strong>(ii) Automatically tagging scanned claim documents by type:</strong> <strong>Low Priority</strong> (Low Impact, Low Complexity) per T1 Fig. 4.3, which explicitly cites <em>document tagging</em> as a low-complexity, lower-strategic-impact utility task (note: if document volume creates major operational savings, it can also be argued as a <strong>Quick Win</strong> — High Impact, Low Complexity — using off-the-shelf OCR/classification; stating the exact textbook quadrant earns full credit!).</li>
+    </ul>`
+  },
+  {
+    id: "Q2.2", mod: "M2", num: false,
+    title: "AI–Human Interaction Spectrum — Claim Amounts",
+    prompt: "Place (i) claims under ₹10,000 and (ii) claims above ₹5 lakh on the AI–Human Interaction Spectrum, and justify (ii).",
+    answer: `<ul>
+      <li><strong>(i) Claims under ₹10,000:</strong> <strong>Full Autonomy</strong> (AI operates independently) or <strong>Supervised Autonomy</strong> (AI operates with periodic human audit/oversight) — low financial exposure, high volume, clear rules.</li>
+      <li><strong>(ii) Claims above ₹5 lakh:</strong> <strong>Decision Support</strong> (AI recommends &amp; flags fraud signals; human claims officer decides) or <strong>Shared Control</strong> (AI prepares action; human confirms).</li>
+      <li><strong>Why (ii) needs human control:</strong> Severe monetary exposure from a single erroneous payout, complex edge cases, and legal/regulatory <strong>accountability</strong> requiring human judgment and auditable sign-off.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.3", mod: "M2", num: false,
+    title: "AI System Success Metrics Framework (Claim Triage)",
+    prompt: "Give one concrete success metric for the claim-triage system in each domain: Technical performance, Business impact, and User experience & ethics.",
+    answer: `<ul>
+      <li><strong>Technical Performance:</strong> Recall/Precision (F1-score) on fraudulent/high-risk claims, or False Auto-Approval Rate (and p95 inference latency).</li>
+      <li><strong>Business Impact:</strong> Average claim turnaround time (e.g., days reduced to minutes), Straight-Through Processing (STP) rate, or cost reduction per claim.</li>
+      <li><strong>User Experience &amp; Ethics:</strong> Customer Satisfaction (CSAT) score, claim appeal/override rate, or fairness / disparate-impact ratio across customer demographics.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.4", mod: "M2", num: false,
+    title: "Four Phases of Model Development — Don't Skip Baselines",
+    prompt: "A team wants to jump straight to training a deep network on Day 1. What do Phases 1 and 2 recommend instead, and what is one risk of skipping them?",
+    answer: `<ul>
+      <li><strong>Phase 1 (Before ML):</strong> Build a simple non-ML <strong>heuristic / rule-based baseline</strong> (e.g., auto-approve claims under ₹10,000 with complete docs and zero fraud flags).</li>
+      <li><strong>Phase 2 (Simplest ML Models):</strong> Train a simple ML model (e.g., logistic regression or decision tree) to validate problem framing, verify data quality, and build the end-to-end pipeline.</li>
+      <li><strong>Risk of skipping:</strong> You lack a <strong>baseline benchmark</strong> to prove whether an expensive deep network even beats simple rules, and you risk wasting weeks tuning neural complexity when the real bottleneck is bad data or a broken pipeline.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.5", mod: "M2", num: true,
+    title: "Build vs. Buy Break-Even Analysis (OCR Service)",
+    prompt: "Buy OCR = ₹2/page. Build OCR = ₹60,000/month fixed + ₹0.50/page. (i) Find break-even monthly pages. (ii) Which is cheaper at 30,000 and 60,000 pages/month? Name one non-cost factor.",
+    answer: `<div class="formula-box">Let V = monthly pages.<br/>
+Buy: C_buy = 2V &nbsp;|&nbsp; Build: C_build = 60,000 + 0.50V<br/>
+Break-even: 2V = 60,000 + 0.50V &rArr; 1.50V = 60,000 &rArr; <strong>V = 40,000 pages/month</strong></div>
+    <ul>
+      <li><strong>At 30,000 pages/month:</strong> Buy = ₹60,000 vs. Build = ₹60,000 + ₹15,000 = ₹75,000 → <strong>Buy is cheaper</strong> (saves ₹15,000/mo).</li>
+      <li><strong>At 60,000 pages/month:</strong> Buy = ₹1,20,000 vs. Build = ₹60,000 + ₹30,000 = ₹90,000 → <strong>Build is cheaper</strong> (saves ₹30,000/mo).</li>
+      <li><strong>Non-cost factors (any one):</strong> Competitive advantage (OCR is rarely a core differentiator), company stage / time-to-market, tool maturity, or data privacy/compliance (keeping sensitive claim docs off third-party clouds).</li>
+    </ul>`
+  },
+  {
+    id: "Q2.6", mod: "M2", num: false,
+    title: "Data Lake vs. Data Warehouse (Schema-on-Read vs. Schema-on-Write)",
+    prompt: "An e-commerce marketplace has (a) raw clickstream JSON logs and (b) curated daily sales tables. Assign each to a Data Lake or Data Warehouse and specify its schema approach.",
+    answer: `<ul>
+      <li><strong>Raw clickstream logs (JSON):</strong> <strong>Data Lake</strong> — uses <strong>schema-on-read</strong> (raw semi-structured data is stored natively and structured only when queried).</li>
+      <li><strong>Curated daily sales tables:</strong> <strong>Data Warehouse</strong> — uses <strong>schema-on-write</strong> (data is cleaned and conformed to a predefined schema before loading, optimised for BI queries).</li>
+    </ul>`
+  },
+  {
+    id: "Q2.7", mod: "M2", num: false,
+    title: "Choosing Specialized Databases for AI Workloads",
+    prompt: "Match each marketplace workload to the right database type: (i) product embeddings for semantic search, (ii) sub-millisecond shopping-cart sessions, (iii) multi-hop 'bought together' relationships.",
+    answer: `<ul>
+      <li><strong>(i) Product embeddings for semantic search:</strong> <strong>Vector Database</strong> (e.g., Pinecone, FAISS, Milvus, Qdrant) for nearest-neighbour similarity search.</li>
+      <li><strong>(ii) Sub-millisecond shopping-cart sessions:</strong> <strong>In-Memory Key-Value Store</strong> (e.g., Redis, Memcached) for ultra-low-latency lookups.</li>
+      <li><strong>(iii) Multi-hop 'bought together' relationships:</strong> <strong>Graph Database</strong> (e.g., Neo4j, Amazon Neptune) for fast relationship traversal.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.8", mod: "M2", num: false,
+    title: "Three Problems Solved by a Feature Store",
+    prompt: "Name the three problems a feature store addresses and explain in one sentence why it matters for a live ranking system.",
+    answer: `<ol>
+      <li><strong>Feature Management:</strong> Centralised catalog to share, discover, govern, and version features across teams.</li>
+      <li><strong>Feature Computation:</strong> Compute once, store, and reuse across offline batch and online streaming pipelines.</li>
+      <li><strong>Feature Consistency:</strong> Unify transformation logic between training and serving.</li>
+    </ol>
+    <p><strong>Why it matters for ranking:</strong> It prevents <strong>training–serving skew</strong> (ensuring real-time search features match training definitions exactly) while serving low-latency online features during live queries.</p>`
+  },
+  {
+    id: "Q2.9", mod: "M2", num: false,
+    title: "What Is Versioned: DevOps vs. MLOps vs. LLMOps",
+    prompt: "Compare what is versioned in DevOps, MLOps, and LLMOps (one line each).",
+    answer: `<ul>
+      <li><strong>DevOps:</strong> Application source <strong>code</strong>, configuration files, IaC, and container images.</li>
+      <li><strong>MLOps:</strong> Code &amp; config <strong>+ datasets, feature definitions, trained model weights, and hyperparameters</strong>.</li>
+      <li><strong>LLMOps:</strong> Everything in MLOps <strong>+ prompts/system templates, fine-tuning data, LoRA adapters, RAG indices/knowledge bases, and model versions</strong>.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.10", mod: "M2", num: true,
+    title: "Distributed GPU Training Time & Cost Scaling",
+    prompt: "Training needs 7.2 × 10²⁰ ops across 100 GPUs at 10¹⁴ ops/s each, costing ₹150 per GPU-hour. (i) Find training time in hours. (ii) Find total cost; does cost change with 50 GPUs?",
+    answer: `<div class="formula-box">Total throughput = 100 × 10¹⁴ = 10¹⁶ ops/s<br/>
+Time(s) = (7.2 × 10²⁰) / 10¹⁶ = 72,000 s<br/>
+Time(hours) = 72,000 / 3,600 = <strong>20 hours</strong><br/><br/>
+Total GPU-hours = 100 GPUs × 20 hrs = 2,000 GPU-hours<br/>
+Total Cost = 2,000 × ₹150 = <strong>₹3,00,000</strong></div>
+    <p><strong>Effect of 50 GPUs:</strong> Under ideal linear scaling, halving GPUs doubles wall-clock time to 40 hours, so total compute remains <code>50 × 40 = 2,000 GPU-hours</code> — <strong>the total cost stays identical (₹3,00,000)</strong>.</p>`
+  },
+  {
+    id: "Q2.11", mod: "M2", num: false,
+    title: "Data Drift vs. Concept Drift (Marketplace Ranking)",
+    prompt: "Distinguish data drift from concept drift with a marketplace example of each, and state what must be monitored to detect each.",
+    answer: `<ul>
+      <li><strong>Data Drift (Covariate Shift — P(X) changes):</strong> Input distributions change while P(Y|X) stays fixed.<br/>
+      <em>Example:</em> A sudden wave of festive/regional mobile users searches with new slang and different product categories.<br/>
+      <em>Monitor:</em> Input feature &amp; score distributions (PSI, KL divergence, mean/variance, missing rates) — <strong>no true labels needed</strong>.</li>
+      <li><strong>Concept Drift (P(Y|X) changes):</strong> The relationship between inputs and user outcomes changes.<br/>
+      <em>Example:</em> Users entering the exact same query ("budget smartphone") stop clicking last year's top brand and switch to a new viral competitor.<br/>
+      <em>Monitor:</em> Live prediction quality joined with actual user outcomes (CTR, conversion rate, NDCG, accuracy) — <strong>requires true labels/outcomes</strong>.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.12", mod: "M2", num: true,
+    title: "Population Stability Index (PSI) Drift Calculation",
+    prompt: "Training score bands had 0.25 each (4 bands). Live shares are 0.10, 0.20, 0.30, 0.40. Given ln(0.4)=-0.92, ln(0.8)=-0.22, ln(1.2)=0.18, ln(1.6)=0.47, compute PSI and check alert (>0.20). Why does this work before labels arrive, and what should you check next?",
+    answer: `<div class="formula-box">PSI = Σ (new − old) × ln(new / old)<br/>
+Band 1: (0.10 − 0.25) × (−0.92) = (−0.15)(−0.92) = +0.1380<br/>
+Band 2: (0.20 − 0.25) × (−0.22) = (−0.05)(−0.22) = +0.0110<br/>
+Band 3: (0.30 − 0.25) × (+0.18) = (+0.05)(+0.18) = +0.0090<br/>
+Band 4: (0.40 − 0.25) × (+0.47) = (+0.15)(+0.47) = +0.0705<br/>
+<strong>Total PSI = 0.2285</strong> &rArr; <strong>YES, alert raised (0.2285 &gt; 0.20)</strong></div>
+    <ul>
+      <li><strong>Why no labels needed:</strong> PSI compares only the <em>distribution of predicted scores</em> (new vs. training baseline), never needing ground-truth outcomes.</li>
+      <li><strong>What to check next:</strong> Don't blindly retrain—check data/pipeline health first (nulls, schema breaks, training–serving skew), inspect which input features shifted (temporary promo vs. permanent shift), and confirm true accuracy/business impact once labels arrive.</li>
+    </ul>`
+  },
+  {
+    id: "Q2.13", mod: "M2", num: true,
+    title: "70B LLM GPU Memory & LoRA Fine-Tuning",
+    prompt: "A 70B-parameter LLM uses 2 bytes/param on 80 GB GPUs. (i) Memory needed & minimum GPUs? (ii) LoRA trains 10,000× fewer parameters—how many are trained, and why does GPU memory fall by much less than 10,000×?",
+    answer: `<div class="formula-box">Memory = 70 × 10⁹ × 2 bytes = <strong>140 GB</strong><br/>
+Minimum GPUs = ⌈140 / 80⌉ = ⌈1.75⌉ = <strong>2 GPUs</strong><br/>
+LoRA trainable params = (70 × 10⁹) / 10,000 = <strong>7 million parameters</strong> (0.01%)</div>
+    <p><strong>Why GPU memory drops far less than 10,000×:</strong> LoRA drastically shrinks <em>gradients and optimizer states</em> (only ~3× total memory reduction in the LoRA paper), but the <strong>entire 140 GB frozen base model</strong> must still be loaded in GPU memory to execute forward and backward passes (plus activations).</p>`
+  },
+  {
+    id: "Q2.14", mod: "M2", num: true,
+    title: "Annual Storage & Inference Cost per 1,000 Requests",
+    prompt: "6 million chat transcripts/day × 5 KB each, 2 copies. Server costs ₹36/hr and handles 50 req/s. (i) 1-year storage needed. (ii) Cost per 1,000 requests at 100% and 50% utilisation.",
+    answer: `<div class="formula-box">Daily raw = 6 × 10⁶ × 5 KB = 30 GB/day<br/>
+With 2 copies = 60 GB/day<br/>
+1-Year Storage = 60 × 365 = 21,900 GB = <strong>21.9 TB</strong><br/><br/>
+At 100% utilisation: Req/hr = 50 × 3,600 = 180,000 req/hr<br/>
+Cost/1,000 = (₹36 / 180,000) × 1,000 = <strong>₹0.20</strong><br/><br/>
+At 50% utilisation: Req/hr = 90,000 req/hr<br/>
+Cost/1,000 = (₹36 / 90,000) × 1,000 = <strong>₹0.40</strong> (doubles!)</div>`
+  },
+
+  // EXTRA M2 SLIDE 97 PRACTICE NUMERICALS
+  {
+    id: "M2-P1", mod: "M2", num: true, practice: true,
+    title: "M2 Practice #1: Cost-Sensitive Spam Filter Setting",
+    prompt: "Blocking a genuine email costs 12; letting spam through costs 1. Setting A: 4 genuine blocked, 55 spam let through. Setting B: 10 genuine blocked, 20 spam let through. Which is better?",
+    answer: `<div class="formula-box">Cost = 12 × (Genuine Blocked) + 1 × (Spam Let Through)<br/>
+Setting A = (4 × 12) + 55 = 48 + 55 = <strong>103</strong><br/>
+Setting B = (10 × 12) + 20 = 120 + 20 = <strong>140</strong></div>
+    <p><strong>Decision:</strong> <strong>Setting A is better</strong> (total cost 103 &lt; 140), because false positives (blocking genuine emails) are 12× costlier than missed spam.</p>`
+  },
+  {
+    id: "M2-P2", mod: "M2", num: true, practice: true,
+    title: "M2 Practice #2: Rare Fraud & Lazy Model Accuracy Trap",
+    prompt: "1,000,000 transactions; 0.05% are fraud. How many fraud cases are there, and what is the accuracy of a lazy model that predicts 'genuine' every time?",
+    answer: `<div class="formula-box">Fraud cases = 1,000,000 × (0.05 / 100) = 1,000,000 × 0.0005 = <strong>500 fraud cases</strong><br/>
+Genuine cases = 1,000,000 − 500 = 999,500<br/>
+Lazy model accuracy = 999,500 / 1,000,000 = <strong>99.95%</strong> (while catching 0 fraud!)</div>
+    <p><strong>Lesson:</strong> On severely imbalanced datasets, high accuracy hides complete failure; evaluate recall, precision, and business error cost instead.</p>`
+  },
+  {
+    id: "M2-P3", mod: "M2", num: true, practice: true,
+    title: "M2 Practice #3: Peak Worker / Server Sizing with Utilisation Cap",
+    prompt: "500 requests/second at peak, 40 ms per request, workers must be at most 60% busy. How many workers are needed?",
+    answer: `<div class="formula-box">1 worker at 100% = 1,000 ms / 40 ms = 25 req/s<br/>
+1 worker at 60% cap = 25 × 0.60 = 15 req/s<br/>
+Workers needed = ⌈500 / 15⌉ = ⌈33.33⌉ = <strong>34 workers</strong></div>
+    <p><em>Always round UP so no worker exceeds the 60% utilisation ceiling.</em></p>`
+  },
+  {
+    id: "M2-P4", mod: "M2", num: true, practice: true,
+    title: "M2 Practice #4: Chained Service Availability & Monthly Downtime",
+    prompt: "Three chained services, each 99.95% available. What is the chain's availability and total downtime in a 30-day month?",
+    answer: `<div class="formula-box">Chain availability = 0.9995³ = <strong>0.99850075 (≈ 99.85%)</strong><br/>
+Minutes in 30-day month = 30 × 24 × 60 = 43,200 min<br/>
+Downtime = (1 − 0.99850075) × 43,200 = 0.00149925 × 43,200 = <strong>64.77 minutes</strong></div>
+    <p><strong>Lesson:</strong> Each individual service (~21.6 min downtime) compounds when chained—three 99.95% services deliver ~3× the downtime!</p>`
+  },
+
+  // MODULE 3
+  {
+    id: "Q3.1", mod: "M3", num: false,
+    title: "Batch vs. Online vs. Streaming Prediction (Telecom)",
+    prompt: "Choose batch, online, or streaming for: (i) monthly churn-risk scores, (ii) complaint-classifying chatbot, (iii) SIM-swap fraud alert using last 10 min of activity.",
+    answer: `<ul>
+      <li><strong>(i) Monthly churn-risk scores:</strong> <strong>Batch prediction</strong> — all subscribers are known upfront, no instant reply is needed, and churn signals evolve slowly.</li>
+      <li><strong>(ii) Chatbot classifying free-text complaints:</strong> <strong>Online prediction (synchronous)</strong> — arbitrary input text is unknown in advance and requires an immediate reply.</li>
+      <li><strong>(iii) SIM-swap fraud alert (last 10 min activity):</strong> <strong>Streaming prediction</strong> — requires immediate action driven by dynamic, fast-changing live event streams.</li>
+    </ul>`
+  },
+  {
+    id: "Q3.2", mod: "M3", num: false,
+    title: "Classify: Architectural Style, Pattern, or Tactic",
+    prompt: "Classify: (i) splitting into billing, profile, and complaint services; (ii) components sending regular heartbeat signals; (iii) pipe-and-filter chain of cleaning, feature, and scoring stages.",
+    answer: `<ul>
+      <li><strong>(i) Billing, profile, complaint services:</strong> <strong>Architectural Style</strong> (Microservices — structures the entire system).</li>
+      <li><strong>(ii) Regular heartbeat signals:</strong> <strong>Tactic</strong> (Heartbeat — a focused fault-detection mechanism).</li>
+      <li><strong>(iii) Pipe-and-filter chain of stages:</strong> <strong>Architectural Pattern</strong> (combines tactics for sequential multi-stage processing).</li>
+    </ul>`
+  },
+  {
+    id: "Q3.3", mod: "M3", num: true,
+    title: "Point-to-Point vs. Message Broker Connections",
+    prompt: "6 producers send events to 5 consumers. (i) Compare connections point-to-point vs. via a broker. (ii) How many new connections are needed for a 6th consumer? Give one other broker benefit.",
+    answer: `<div class="formula-box">Initial Point-to-Point = P × C = 6 × 5 = <strong>30 connections</strong><br/>
+Initial Broker = P + C = 6 + 5 = <strong>11 connections</strong><br/><br/>
+Adding 6th consumer:<br/>
+• Point-to-Point: <strong>6 new connections</strong> (total becomes 36)<br/>
+• Broker: <strong>1 new connection</strong> (total becomes 12)</div>
+    <p><strong>One other benefit:</strong> <strong>Decoupling</strong> (producers &amp; consumers don't need to know each other) or <strong>Persistence/Buffering</strong> (messages survive if a consumer is temporarily offline).</p>`
+  },
+  {
+    id: "Q3.4", mod: "M3", num: false,
+    title: "OLTP vs. OLAP & Row-Major vs. Column-Major Storage",
+    prompt: "Label (i) updating one subscriber's plan and (ii) average monthly data use per telecom circle as OLTP or OLAP, and match each to row-major or column-major storage.",
+    answer: `<ul>
+      <li><strong>(i) Updating one subscriber's plan:</strong> <strong>OLTP</strong> → <strong>Row-major storage</strong> (optimised for fast, ACID single-row reads/writes).</li>
+      <li><strong>(ii) Average monthly data use per telecom circle:</strong> <strong>OLAP</strong> → <strong>Column-major storage</strong> (e.g., Parquet; optimised for aggregating a few columns across millions of rows).</li>
+    </ul>`
+  },
+  {
+    id: "Q3.5", mod: "M3", num: true,
+    title: "Mean vs. Median Imputation & IQR vs. Z-Score Outliers",
+    prompt: "7 room rates (₹ thousands): 4, 5, 5, 6, 6, 7, 51. (i) Compute mean & median and pick imputation value. (ii) Given Q1=5, Q3=7, SD≈17, does IQR rule flag 51? Does z>3 flag 51? Why do they differ?",
+    answer: `<div class="formula-box">Mean = (4+5+5+6+6+7+51) / 7 = 84 / 7 = <strong>12</strong><br/>
+Median = 4th sorted value = <strong>6</strong><br/>
+&rArr; Impute missing rate with <strong>Median (6)</strong> because 51 skews the mean above every normal rate.<br/><br/>
+IQR = Q3 − Q1 = 7 − 5 = 2<br/>
+Upper Fence = Q3 + 1.5 × IQR = 7 + 3 = <strong>10</strong> &rArr; Since 51 &gt; 10, <strong>IQR flags 51 (YES)</strong>.<br/>
+z = (51 − 12) / 17 = 39 / 17 ≈ <strong>2.29</strong> &rArr; Since 2.29 ≤ 3, <strong>z &gt; 3 misses 51 (NO)</strong>.</div>
+    <p><strong>Why they differ:</strong> The extreme outlier (51) inflates both the mean and standard deviation (masking effect), pulling its own z-score below 3. Quartiles and IQR are rank-based and resistant to extreme values.</p>`
+  },
+  {
+    id: "Q3.6", mod: "M3", num: true,
+    title: "Raw Agreement & Cohen's Kappa",
+    prompt: "Two reviewers agree on 18 of 20 hotel reviews; chance agreement p_e = 0.6. Compute raw agreement and Cohen's kappa.",
+    answer: `<div class="formula-box">Raw agreement: p_o = 18 / 20 = <strong>0.90 (90%)</strong><br/>
+Cohen's kappa: κ = (p_o − p_e) / (1 − p_e) = (0.90 − 0.60) / (1 − 0.60) = 0.30 / 0.40 = <strong>0.75</strong></div>`
+  },
+  {
+    id: "Q3.7", mod: "M3", num: true,
+    title: "SMOTE Interpolation & Preventing Data Leakage",
+    prompt: "Compute SMOTE synthetic point for x=(2, 10), nearest neighbour x_nn=(4, 16), λ=0.25. Which data split should SMOTE be applied to, and why?",
+    answer: `<div class="formula-box">x_new = x + λ(x_nn − x)<br/>
+Lead time = 2 + 0.25(4 − 2) = 2 + 0.5 = 2.5<br/>
+Price = 10 + 0.25(16 − 10) = 10 + 1.5 = 11.5<br/>
+<strong>Synthetic point = (2.5, 11.5)</strong></div>
+    <p><strong>Data Split Rule:</strong> Apply SMOTE strictly to the <strong>training split ONLY (after train/test splitting)</strong>. Applying SMOTE before splitting leaks synthetic interpolations of test points into training, causing falsely inflated test scores.</p>`
+  },
+  {
+    id: "Q3.8", mod: "M3", num: true,
+    title: "Edge Deployment & Float32 → Int8 Quantisation",
+    prompt: "20M-parameter float32 crop-disease model on rural phones. (i) Edge-only, cloud-only, or hybrid? State one benefit & one cost. (ii) Compute size before & after int8 quantisation; what must be re-checked?",
+    answer: `<ul>
+      <li><strong>(i) Choice:</strong> <strong>Edge-only</strong> (or <strong>Hybrid</strong>: fast on-device triage, hard cases synced to cloud when online).<br/>
+      <em>Benefit (Edge):</em> Works offline with weak rural connectivity, low latency, privacy, zero cloud/data fees.<br/>
+      <em>Cost (Edge):</em> Tight memory/compute/battery requires compression (accuracy risk) and harder model updates.</li>
+    </ul>
+    <div class="formula-box">Before (float32, 4 B/param): 20 × 10⁶ × 4 B = <strong>80 MB</strong><br/>
+After (int8, 1 B/param): 20 × 10⁶ × 1 B = <strong>20 MB</strong> (4× reduction)</div>
+    <p><strong>Must re-check after quantising:</strong> <strong>Model accuracy</strong> (and rare-class recall) on a held-out validation set, as reduced numeric precision can hurt predictive performance.</p>`
+  },
+  {
+    id: "Q3.9", mod: "M3", num: false,
+    title: "Amazon SageMaker Managed Inference Options",
+    prompt: "Pick Real-Time, Serverless, Asynchronous, or Batch Transform for: (i) nightly scoring of 2M bookings, (ii) partner API called irregularly a few times/hour, (iii) 500 MB video taking 20 min.",
+    answer: `<ul>
+      <li><strong>(i) 2M bookings scored nightly:</strong> <strong>Batch Transform</strong> — full offline dataset known upfront; no always-on endpoint needed.</li>
+      <li><strong>(ii) Irregular partner API (few calls/hr):</strong> <strong>Serverless Inference</strong> — intermittent traffic; pay-per-use avoids idle server charges.</li>
+      <li><strong>(iii) 500 MB video taking 20 min:</strong> <strong>Asynchronous Inference</strong> — supports large payloads (up to 1 GB) and long runs (up to 1 hr) via queuing, exceeding real-time/serverless limits (25 MB/4 MB &amp; 60 s).</li>
+    </ul>`
+  },
+  {
+    id: "Q3.10", mod: "M3", num: true,
+    title: "RAG Latency Budget & Adding a Re-Ranker",
+    prompt: "Latency budget = 200 ms. Stages: network 40, embedding 10, retrieval 60, generation 70, post-processing 10 ms. (i) Headroom left? (ii) Add a 25 ms re-ranker—budget met? Give one fix.",
+    answer: `<div class="formula-box">Current total = 40 + 10 + 60 + 70 + 10 = 190 ms<br/>
+Headroom = 200 − 190 = <strong>10 ms</strong><br/>
+With 25 ms re-ranker = 190 + 25 = <strong>215 ms</strong> &rArr; <strong>NO (exceeds budget by 15 ms)</strong></div>
+    <p><strong>How to fix (any one cutting ≥15 ms):</strong> Quantise or use a smaller/faster LLM for generation, cache frequent queries/retrievals, or accelerate retrieval with approximate nearest-neighbour (ANN) indexing (FAISS/ScaNN).</p>`
+  },
+  {
+    id: "Q3.11", mod: "M3", num: true,
+    title: "Canary Release Duration & Blast-Radius Trade-Off",
+    prompt: "Service handles 400 req/s; canary needs 3,000 requests. (i) Time at 2% vs. 10% traffic. (ii) What trade-off governs this choice?",
+    answer: `<div class="formula-box">At 2%: Rate = 400 × 0.02 = 8 req/s &rArr; Time = 3,000 / 8 = <strong>375 s (6 min 15 s)</strong><br/>
+At 10%: Rate = 400 × 0.10 = 40 req/s &rArr; Time = 3,000 / 40 = <strong>75 s (1 min 15 s)</strong></div>
+    <p><strong>Trade-off:</strong> <strong>Validation speed vs. Blast radius (user risk)</strong>. 10% decides 5× faster, but exposes 5× more live users to a buggy model if it fails.</p>`
+  },
+  {
+    id: "Q3.12", mod: "M3", num: true,
+    title: "A/B Test Statistical Significance & Sample Size",
+    prompt: "Control p1=0.100, Treatment p2=0.110, SE=0.004. (i) Compute z-score & check 5% significance (|z|>1.96). (ii) If sample size is quartered (SE doubles to 0.008), what happens to z & significance? What does this say about test duration?",
+    answer: `<div class="formula-box">(i) z = (0.110 − 0.100) / 0.004 = 0.010 / 0.004 = <strong>2.50</strong> &rArr; <strong>Significant (2.50 &gt; 1.96)</strong><br/>
+(ii) With SE = 0.008: z = 0.010 / 0.008 = <strong>1.25</strong> &rArr; <strong>NOT significant (1.25 &lt; 1.96)</strong></div>
+    <p><strong>Takeaway on test duration:</strong> An A/B test must run <strong>long enough to accumulate sufficient sample size</strong> (shrinking standard error); stopping early causes false negatives and misses real lifts.</p>`
+  }
+];
+
+// ================= DATA: 15 PRACTICE MCQs =================
+const QUIZ = [
+  { q: "[M2 Official] A loan model performs well in development but poorly after deployment. Which ADLC stage should identify this?", opts: ["Problem framing", "Data", "Monitoring", "Conceptual design"], ans: 2, exp: "Monitoring continuously tracks post-deployment model quality, drift, and business outcomes to catch silent degradation." },
+  { q: "[M2 Official] Why might a feature store help the loan assessment system?", opts: ["Replace the ML model", "Keep features consistent between training and inference", "Store customer passwords", "Deploy the user interface"], ans: 1, exp: "A feature store unifies offline batch and online streaming feature logic to prevent training–serving skew." },
+  { q: "[M2 Official] A banking assistant must answer from current approved policy documents. Which starting point suits best?", opts: ["Train an LLM from scratch", "Use the LLM without extra context", "Use RAG to retrieve approved documents", "Disable monitoring"], ans: 2, exp: "RAG grounds LLM responses in current, approved documents with citations and avoids costly retraining whenever policies change." },
+  { q: "[M2 Official] Which technology in the module's LLMOps stack serves the model?", opts: ["TGI (Text Generation Inference)", "FastAPI", "Weights & Biases", "LoRA"], ans: 0, exp: "In the LLMOps stack: Hugging Face + PEFT/LoRA fine-tunes, DeepSpeed scales training, TGI serves the model (streaming/auto-batching), FastAPI exposes the API, and W&B monitors." },
+  { q: "[M2 Official] What is the main purpose of monitoring and observability?", opts: ["Eliminate the need for testing", "Identify bottlenecks, track system health and support incident response", "Guarantee the model never errs", "Replace human approval"], ans: 1, exp: "The observability stack acts as the nervous system of the AI pipeline—correlating performance, finding bottlenecks, alerting, and aiding incident response." },
+  { q: "[M1] In the 4-step Architectural Cycle (Analysis → Synthesis → Evaluation → Review), who makes the final decision?", opts: ["The Data Scientist", "The AI Architect", "The Stakeholder", "The DevOps Engineer"], ans: 2, exp: "The architect presents ranked options and trade-offs, but the stakeholder makes the final decision at the Review step." },
+  { q: "[M1] Pedestrian detection passes unit tests but fails in rain or on adversarial clothing patterns. Which type of AI software complexity is this?", opts: ["Integration complexity", "Verification complexity", "Technical complexity", "Human interface complexity"], ans: 1, exp: "Verification complexity arises from probabilistic outputs requiring adversarial, edge-case, and out-of-distribution (OOD) testing." },
+  { q: "[M2] In the AI Business Value Matrix (T1 Fig. 4.3), where does 'document tagging' appear by default?", opts: ["Strategic investments", "Quick wins", "Low priority", "Avoid / reconsider"], ans: 2, exp: "T1 Fig. 4.3 places document tagging, simple visualisation, and automated reporting under Low Priority (Low impact, Low complexity)." },
+  { q: "[M2] What is the primary goal of 'Blue and Gold' deployment for AI pipelines?", opts: ["Replace Docker with serverless functions", "Validate the new Gold pipeline on live data alongside Blue while keeping instant rollback", "Train two models with different learning rates offline", "Compress float32 models into int8"], ans: 1, exp: "Blue runs live while Gold connects to production data for validation; once approved, Gold replaces Blue, keeping Blue warm for immediate rollback." },
+  { q: "[M2] Why should latency SLAs in a CONOPS be written as p95 or p99 rather than average latency?", opts: ["Averages are impossible to compute in real time", "Averages hide severe slow tail requests experienced by a meaningful share of users", "p95 is always lower than the average", "GPUs only report p99 metrics"], ans: 1, exp: "When 90 requests take 20 ms and 10 take 400 ms, the average is 58 ms (looks great) while p95 is 400 ms (1 in 10 users waits 400 ms)." },
+  { q: "[M3] Which storage format is column-major and best suited for OLAP analytical queries over millions of rows?", opts: ["CSV", "JSON", "Parquet", "Redis"], ans: 2, exp: "Parquet is a compact binary column-major format ideal for OLAP aggregations reading a few columns across millions of records." },
+  { q: "[M3] What distinguishes an automated data validation gate (like Amazon Deequ) from data cleaning?", opts: ["Validation repairs missing values using median imputation", "Validation checks declarative constraints and blocks bad datasets from moving downstream", "Validation only runs after deployment", "Validation converts JSON into embeddings"], ans: 1, exp: "Cleaning repairs data; validation gates enforce rules (completeness, range, uniqueness) and stop bad datasets before they corrupt training or serving." },
+  { q: "[M3] Why can the z > 3 rule fail to detect an extreme outlier that the IQR rule catches easily?", opts: ["z-scores only work on categorical data", "The extreme outlier inflates both the mean and standard deviation, shrinking its own z-score", "IQR uses twice the standard deviation", "z-scores ignore positive numbers"], ans: 1, exp: "Because mean and SD are sensitive to extreme values, a huge outlier masks itself under z-scores, whereas quartiles/IQR are rank-based and robust." },
+  { q: "[M3] Why is gRPC preferred over REST for high-volume internal microservice-to-microservice model inference?", opts: ["gRPC uses human-readable JSON text", "gRPC uses Protocol Buffers binary marshaling (~2.5× smaller) and supports efficient streaming", "REST cannot run over HTTPS", "gRPC eliminates the need for Docker"], ans: 1, exp: "gRPC uses an IDL (Protobuf) with compact binary encoding and low overhead, whereas REST/JSON is better for public/browser/mobile APIs." },
+  { q: "[M3] Under India's DPDP Act 2023 (Rules notified Nov 2025), what is the breach reporting timeline and maximum penalty?", opts: ["24 hours; up to ₹50 crore", "72 hours; up to ₹250 crore", "7 days; up to ₹100 crore", "30 days; up to ₹10 crore"], ans: 1, exp: "DPDP Act 2023 mandates 72-hour breach notice to the Data Protection Board, verifiable parental consent for users under 18, and penalties up to ₹250 crore." }
+];
+
+// ================= STATE & PERSISTENCE =================
+let currentTab = 'overview';
+let currentFilter = 'ALL';
+let allHidden = false;
+let mastered = JSON.parse(localStorage.getItem('zg509_mastered') || '{}');
+let quizState = {};
+
+// ================= RENDER QUESTIONS =================
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const filtered = QUESTIONS.filter(item => {
+    if (currentFilter === 'ALL') return true;
+    if (currentFilter === 'NUM') return item.num;
+    return item.mod === currentFilter;
+  });
+
+  container.innerHTML = filtered.map(item => {
+    const isMastered = !!mastered[item.id];
+    const modClass = item.mod.toLowerCase();
+    return `
+      <article class="qa-card ${allHidden ? 'collapsed' : ''} ${isMastered ? 'mastered' : ''}" data-qid="${item.id}" data-search="${(item.id + ' ' + item.title + ' ' + item.prompt + ' ' + item.answer).replace(/<[^>]+>/g,' ').toLowerCase()}">
+        <div class="qa-head" onclick="toggleQA('${item.id}')">
+          <div style="flex:1;min-width:0;">
+            <div class="qa-meta">
+              <span class="tag ${modClass}">${item.id}</span>
+              ${item.num ? '<span class="tag num">Numerical</span>' : '<span class="tag">Conceptual</span>'}
+              ${item.practice ? '<span class="tag prac">M2 Slide Practice</span>' : ''}
+              ${isMastered ? '<span class="tag" style="background:var(--success-soft);color:var(--success);">✓ Mastered</span>' : ''}
+            </div>
+            <p class="qa-q">${item.title}</p>
+          </div>
+          <span class="qa-toggle">${allHidden ? 'Show ▾' : 'Hide ▴'}</span>
+        </div>
+        <div class="qa-body">
+          <p style="font-size:14px;color:var(--text-muted);margin:12px 0 10px;padding:10px 12px;background:var(--surface-2);border-radius:8px;"><strong>Question:</strong> ${item.prompt}</p>
+          <div class="qa-ans">${item.answer}</div>
+          <label class="master-check">
+            <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="toggleMastered('${item.id}', this.checked)" />
+            Mark ${item.id} as mastered
+          </label>
+        </div>
+      </article>
+    `;
+  }).join('');
+  updateProgress();
+}
+
+function toggleQA(id) {
+  const card = document.querySelector(`.qa-card[data-qid="${id}"]`);
+  if (!card) return;
+  card.classList.toggle('collapsed');
+  const btn = card.querySelector('.qa-toggle');
+  btn.textContent = card.classList.contains('collapsed') ? 'Show ▾' : 'Hide ▴';
+}
+
+function toggleMastered(id, checked) {
+  if (checked) mastered[id] = true;
+  else delete mastered[id];
+  localStorage.setItem('zg509_mastered', JSON.stringify(mastered));
+  renderQuestions();
+}
+
+function updateProgress() {
+  const count = Object.keys(mastered).length;
+  const pct = Math.round((count / QUESTIONS.length) * 100);
+  document.getElementById('sidebarProgressTxt').textContent = `${count} / ${QUESTIONS.length}`;
+  document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+  document.getElementById('heroProgress').textContent = `${pct}%`;
+}
+
+// ================= RENDER QUIZ =================
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = QUIZ.map((item, idx) => {
+    const picked = quizState[idx];
+    return `
+      <div class="quiz-q" data-search="${(item.q + ' ' + item.opts.join(' ') + ' ' + item.exp).toLowerCase()}">
+        <div style="font-weight:700;margin-bottom:10px;">${idx + 1}. ${item.q}</div>
+        ${item.opts.map((opt, oi) => {
+          let cls = 'quiz-opt';
+          if (picked !== undefined) {
+            if (oi === item.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oi})"><strong>${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></button>`;
+        }).join('')}
+        <div class="quiz-exp ${picked !== undefined ? 'show' : ''}">
+          <strong>${picked === item.ans ? '✅ Correct!' : '❌ Not quite.'}</strong> ${item.exp}
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateQuizScore();
+}
+
+function answerQuiz(qIdx, optIdx) {
+  quizState[qIdx] = optIdx;
+  renderQuiz();
+}
+
+function updateQuizScore() {
+  const answered = Object.keys(quizState).length;
+  const correct = Object.entries(quizState).filter(([k, v]) => QUIZ[k].ans === v).length;
+  document.getElementById('quizScore').textContent = correct;
+  document.getElementById('quizAnswered').textContent = answered;
+}
+
+// ================= NAVIGATION =================
+function switchTab(tab, scrollTop = true) {
+  currentTab = tab;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('sec-' + tab);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('[data-tab]').forEach(el => {
+    const isMatch = el.getAttribute('data-tab') === tab ||
+      (el.classList.contains('bottom-btn') && el.getAttribute('data-tab') === 'm1' && ['m1','m2','m3'].includes(tab));
+    el.classList.toggle('active', isMatch);
+  });
+
+  // Ensure active mobile pill is visible
+  const activePill = document.querySelector(`.pill[data-tab="${tab}"]`);
+  if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+  closeSidebar();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openQuestionsFiltered(mod) {
+  currentFilter = mod;
+  document.querySelectorAll('#qFilters [data-filter]').forEach(b => {
+    b.classList.toggle('active-filter', b.getAttribute('data-filter') === mod);
+  });
+  renderQuestions();
+  switchTab('questions');
+}
+
+// Sidebar drawer for mobile/tablet
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('show');
+}
+document.getElementById('menuBtn').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  backdrop.classList.toggle('show');
+});
+backdrop.addEventListener('click', closeSidebar);
+
+// Tab click listeners
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    clearSearchFilter();
+    switchTab(btn.getAttribute('data-tab'));
+  });
+});
+
+// TOC jump links
+document.querySelectorAll('.toc-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    clearSearchFilter();
+    const tab = link.getAttribute('data-jump');
+    const href = link.getAttribute('href');
+    switchTab(tab, false);
+    setTimeout(() => {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  });
+});
+
+// Question filter buttons
+document.querySelectorAll('#qFilters [data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.getAttribute('data-filter');
+    document.querySelectorAll('#qFilters [data-filter]').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+    renderQuestions();
+  });
+});
+
+// Self-Test Toggle All
+document.getElementById('toggleAllBtn').addEventListener('click', function() {
+  allHidden = !allHidden;
+  this.textContent = allHidden ? '👁️ Show All Solutions' : '🙈 Self-Test Mode (Hide All)';
+  renderQuestions();
+});
+
+// Quiz Reset
+document.getElementById('resetQuizBtn').addEventListener('click', () => {
+  quizState = {};
+  renderQuiz();
+});
+
+// ================= GLOBAL SEARCH =================
+const searchInput = document.getElementById('searchInput');
+const clearSearchBtn = document.getElementById('clearSearch');
+const searchBanner = document.getElementById('searchBanner');
+const searchCount = document.getElementById('searchCount');
+
+function runSearch(q) {
+  const term = q.trim().toLowerCase();
+  clearSearchBtn.style.display = term ? 'block' : 'none';
+  if (!term) {
+    clearSearchFilter();
+    return;
+  }
+
+  // Show all sections so user sees matches across notes, questions, quiz, formulas
+  document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+  let matches = 0;
+
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => {
+    const txt = (el.getAttribute('data-search') || el.textContent).toLowerCase();
+    const hit = txt.includes(term);
+    el.style.display = hit ? '' : 'none';
+    if (hit) {
+      matches++;
+      if (el.classList.contains('qa-card')) el.classList.remove('collapsed');
+    }
+  });
+  document.querySelector('.hero').style.display = 'none';
+  searchBanner.classList.add('show');
+  searchCount.textContent = `Search "${q.trim()}": ${matches} matching card(s) across all modules & questions`;
+}
+
+function clearSearchFilter() {
+  if (!searchInput.value && !searchBanner.classList.contains('show')) return;
+  searchInput.value = '';
+  clearSearchBtn.style.display = 'none';
+  searchBanner.classList.remove('show');
+  document.querySelector('.hero').style.display = '';
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => el.style.display = '');
+  switchTab(currentTab, false);
+}
+
+searchInput.addEventListener('input', e => runSearch(e.target.value));
+clearSearchBtn.addEventListener('click', clearSearchFilter);
+document.getElementById('resetSearchBtn').addEventListener('click', clearSearchFilter);
+
+// ================= DARK MODE =================
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('zg509_theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+const savedTheme = localStorage.getItem('zg509_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+setTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// ================= INTERACTIVE CALCULATORS =================
+function updateCalcs() {
+  const rps = parseFloat(document.getElementById('calcRps').value) || 0;
+  const lat = parseFloat(document.getElementById('calcLat').value) || 1;
+  const util = (parseFloat(document.getElementById('calcUtil').value) || 100) / 100;
+  const cap100 = 1000 / lat;
+  const capEff = cap100 * util;
+  const exactW = capEff > 0 ? rps / capEff : 0;
+  const workers = Math.ceil(exactW);
+  document.getElementById('calcWorkerOut').innerHTML =
+    `100% cap/worker = ${cap100.toFixed(1)} req/s<br/>` +
+    `Effective cap = ${capEff.toFixed(1)} req/s<br/>` +
+    `<strong>Workers needed = ⌈${exactW.toFixed(2)}⌉ = ${workers}</strong>`;
+
+  const avail = (parseFloat(document.getElementById('calcAvail').value) || 99.9) / 100;
+  const n = parseInt(document.getElementById('calcN').value) || 1;
+  const chain = Math.pow(avail, n);
+  const down = (1 - chain) * 43200;
+  document.getElementById('calcAvailOut').innerHTML =
+    `Chain availability = <strong>${(chain * 100).toFixed(4)}%</strong><br/>` +
+    `30-day downtime = <strong>${down.toFixed(2)} minutes</strong>`;
+}
+['calcRps','calcLat','calcUtil','calcAvail','calcN'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateCalcs);
+});
+
+// ================= INIT =================
+renderQuestions();
+renderQuiz();
+updateCalcs();
+</script>
+</body>
+</html>
